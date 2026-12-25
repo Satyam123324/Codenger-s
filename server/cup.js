@@ -1,3 +1,4 @@
+import jwt from 'jsonwebtoken';
 import mongoose from 'mongoose';
 import fs from 'node:fs';
 
@@ -12,6 +13,34 @@ const pick = day => groups.map((pool,i) => pool[(day * (2*i+1) + 3*i) % pool.len
 const publicQuestion = ({answer,why,...rest}) => rest;
 
 export function cupRoutes(r, auth, optionalAuth, wrap) {
+  const key = () => (process.env.JWT_SECRET || 'dev-secret') + ':guest-challenge';
+  const read = (token,kind) => {
+    try {
+      const value = jwt.verify(token,key(),{algorithms:['HS256'],audience:kind});
+      if(value.day===Math.floor(Date.now()/DAY)) return value;
+    } catch { /* An expired challenge cannot be replayed in a later round. */ }
+    return null;
+  };
+  r.post('/duel/start', (req,res)=>{
+    const now = Date.now(), day = Math.floor(now/DAY);
+    const rival = req.body.rival ? read(req.body.rival,'result') : null;
+    if(req.body.rival && !rival) return res.status(400).json({error:'Challenge expired or invalid. Start a new challenge.'});
+    const deadline = Math.min(now+300000,(day+1)*DAY);
+    const ticket = jwt.sign({day,start:now},key(),{audience:'attempt',expiresIn:300});
+    res.json({now,deadline,ticket,questions:pick(day).map(publicQuestion),rival:rival && {score:rival.score,duration:rival.duration}});
+  });
+  r.post('/duel/finish',(req,res)=>{
+    const {ticket,answers} = req.body;
+    const run=read(ticket,'attempt');
+    if(!run) return res.status(409).json({error:'Challenge expired. Start a new round.'});
+    const tasks=pick(run.day);
+    if(!Array.isArray(answers)||answers.length!==tasks.length||!answers.every(n=>Number.isInteger(n)&&n>=-1&&n<=3))
+      return res.status(400).json({error:'Invalid answers.'});
+    const score=tasks.filter((q,i)=>answers[i]===q.answer).length;
+    const duration=Date.now()-run.start;
+    const result=jwt.sign({day:run.day,score,duration},key(),{audience:'result',expiresIn:86400});
+    res.json({result,score,duration,questions:tasks});
+  });
   r.get('/placement', (_,res) => res.json(bank));
   r.get('/cup', optionalAuth, wrap(async (req,res) => {
     const now = Date.now(), day = Math.floor(now/DAY);

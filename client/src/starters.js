@@ -1,4 +1,4 @@
-export const LANGS = [['python', 'Python'], ['javascript', 'JavaScript'], ['c', 'C'], ['cpp', 'C++'], ['java', 'Java']];
+export const LANGS = import.meta.env.VITE_JS_ONLY === 'true' ? [['javascript', 'JavaScript']] : [['python', 'Python'], ['javascript', 'JavaScript'], ['c', 'C'], ['cpp', 'C++'], ['java', 'Java']];
 
 export const STARTERS = {
   python: `import sys

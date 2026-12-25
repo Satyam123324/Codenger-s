@@ -1,0 +1,9 @@
+**/node_modules
+**/.data
+**/.env*
+**/dist
+.github
+tools
+server/*.test.js
+.vercel
+.git

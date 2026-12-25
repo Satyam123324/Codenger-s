@@ -1,3 +1,4 @@
+import Duel from './pages/Duel';
 import Section from './components/Section';
 import { Link, NavLink, Route, Routes } from 'react-router-dom';
 import Arena from './pages/Arena';
@@ -21,7 +22,7 @@ import Quiz from './pages/Quiz';
 import Community from './pages/Community';
 import Login from './pages/Login';
 
-const LINKS = [['/practice?company=all','Company coding'],['/dashboard','Dashboard'],['/compiler','Compiler'],['/bank','Question bank'],['/mock-test','Mock test'],['/plan','Study plan'],['/learn','Videos'],['/articles','Articles'],['/community','Community'],['/hub','Learning hub']];
+const LINKS = [['/duel','Guest challenge'],['/practice?company=all','Company coding'],['/dashboard','Dashboard'],['/compiler','Compiler'],['/bank','Question bank'],['/mock-test','Mock test'],['/plan','Study plan'],['/learn','Videos'],['/articles','Articles'],['/community','Community'],['/hub','Learning hub']];
 
 export default function App() {
   const [open,setOpen] = useState(false);
@@ -60,6 +61,7 @@ export default function App() {
         <Section><Routes>
           <Route path="/" element={<Arena />} />
           <Route path="/placement" element={<Placement />} />
+          <Route path="/duel" element={<Duel />} />
           <Route path="/cup" element={<Cup key={user?.id || 'guest'} />} />
           <Route path="/hub" element={<Home />} />
           <Route path="/dashboard" element={<Dashboard />} />

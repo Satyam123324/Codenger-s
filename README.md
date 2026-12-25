@@ -17,13 +17,27 @@ Open http://localhost:3010
 ## Company coding tracks
 
 Open /practice?company=all to filter by company, level and progress. Amazon, Google,
-Microsoft, TCS, Infosys and Accenture each have an original easy, medium and hard
+Microsoft, TCS, Infosys, Accenture, Adobe, Flipkart and Uber each have an original easy, medium and hard
 challenge. These are unofficial practice scenarios. Each includes a sample and seven
 additional tests. Sign in to save accepted submissions. The fixtures and reference
 checks are in the repository, so use these for practice and informal events.
 
 Visit /placement for 48 interview questions or /cup for the daily five-minute quiz.
 The Cup uses the same practice pool and ranks by correct answers then completion time.
+
+## Vercel
+
+The production API is api/index.mjs. Set a random JWT_SECRET of at least 32 characters.
+Connect an Atlas database using MONGODB_URI or MONGO_URI and redeploy. Without a URI,
+the app supports anonymous coding practice, quizzes and shareable daily challenges at
+/duel. Guest challenge receipts are for informal play with retries. They contain
+scores and elapsed time only, and expire at midnight UTC. /api/health reports the mode.
+
+The Vercel build enables JavaScript via QuickJS WebAssembly with a 32 MiB heap per test.
+The provided stdin shim and console.log work without access to the host filesystem.
+For all five languages configure a compatible isolated JUDGE_URL and remove VITE_JS_ONLY=true
+from vercel.json after verifying the service. Never expose the local development runner.
+On Vercel set request and spending limits before inviting a large group.
 
 ## Daily Sprint
 
@@ -40,7 +54,7 @@ Run npm test for an isolated database and HTTP check, and npm run build for the 
 - Dashboard: solved count, day streak, best mock test, per-topic progress, activity strip, problem of the day
 - Videos: paste a YouTube link (admin) and the lesson plays on the site
 - Articles: admin publishes notes with an optional PDF, Drive or GitHub link
-- Problem sheet: 150 judged problems including 18 company challenges, with progress bars, search, level filter and a revise list
+- Problem sheet: 159 judged problems including 27 company challenges, with progress bars, search, level filter and a revise list
 - Question bank: all 550 questions from the "500+ DSA Practice Questions" PDF in 27 topics. Tick them off as you go. 129 of them link to a problem you can solve and auto-check on the site; solving one ticks it for you
 - Problem page: hints that unlock one by one, constraints, sample plus hidden tests, similar problems, personal notes
 - Online compiler: run code in 5 languages with custom input
@@ -86,7 +100,7 @@ Assign admin roles manually to verified accounts in MongoDB.
 
 Set JUDGE_URL to an isolated Judge0 service supporting synchronous submissions
 and base64 encoding. Set JUDGE_TOKEN if required. Verify the five language IDs in
-server/runner.js against your instance. Without a judge, production execution is disabled.
+server/runner.js against your instance. Without a remote judge, only sandboxed JavaScript runs in production.
 Before public launch, test the judge, configure HTTPS and request limits at your proxy,
 and verify database backups. These rounds reuse practice tasks and are intended for informal competition.
 

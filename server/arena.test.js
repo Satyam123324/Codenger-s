@@ -45,6 +45,12 @@ test('daily sprint through HTTP',async t=>{
   const entry = {language:'javascript',code:'process.stdin.pipe(process.stdout)',round};
   await request(path,entry,401);
   token = (await request('/auth/register',{name:'Tester',email:'test@example.org',password:'examplepass'})).token;
+  const duel=await request('/duel/start',{});
+  const result=await request('/duel/finish',{ticket:duel.ticket,answers:duel.questions.map(()=>-1)});
+  assert.equal(result.score,0);
+  const rival=await request('/duel/start',{rival:result.result});
+  assert.equal(rival.rival.score,0);
+  await request('/duel/start',{rival:duel.ticket},400);
   const bank = await request('/placement');
   assert.equal(new Set(bank.map(q=>q.q)).size,48);
   assert.ok(bank.every(q=>q.options.length===4 && q.options[q.answer] && q.why));
@@ -82,6 +88,8 @@ test('production requires a judge and handles remote results', async t => {
   process.env = { ...old, NODE_ENV: 'production', JUDGE_URL: '' };
   t.after(() => { process.env = old; });
   assert.match((await runCode('python','pass',[''])).error, /isolated judge/);
+  const local = await runCode('javascript',"const data=require('fs').readFileSync(0,'utf8'); console.log(Number(data)*2)",['2','3']);
+  assert.deepEqual(local.results.map(r=>r.stdout.trim()),['4','6']);
   process.env.JUDGE_URL = 'https://judge.invalid';
   const mock = t.mock.method(globalThis, 'fetch', async () => Response.json({
     status: { id: 3 }, stdout: 'NDI='

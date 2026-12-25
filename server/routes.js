@@ -34,7 +34,12 @@ cupRoutes(r, auth, optionalAuth, wrap);
 
 // ---- auth ----
 r.post('/auth/register', wrap(async (req, res) => {
-  const { name, email, password } = req.body;
+  const name = typeof req.body.name==='string' ? req.body.name.trim() : '';
+  const email = typeof req.body.email==='string' ? req.body.email.trim().toLowerCase() : '';
+  const password = req.body.password;
+  if(name.length>60 || email.length>254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+    typeof password!=='string' || Buffer.byteLength(password)>72)
+    return res.status(400).json({error:'Check your name, email address and password (maximum 72 bytes).'});
   if (!name || !email || !password || password.length < 6) return res.status(400).json({ error: 'Name, email and a 6+ character password are required' });
   if (await User.findOne({ email: email.toLowerCase() })) return res.status(400).json({ error: 'Email already registered' });
   const role = process.env.NODE_ENV !== 'production' && email.toLowerCase() === (process.env.ADMIN_EMAIL || '').toLowerCase() ? 'admin' : 'user';
@@ -42,7 +47,8 @@ r.post('/auth/register', wrap(async (req, res) => {
   res.json({ token: sign(u), user: pub(u) });
 }));
 r.post('/auth/login', wrap(async (req, res) => {
-  const u = await User.findOne({ email: (req.body.email || '').toLowerCase() });
+  if (typeof req.body.email !== 'string' || typeof req.body.password !== 'string') return res.status(400).json({error:'Enter an email and password.'});
+  const u = await User.findOne({ email: req.body.email.trim().toLowerCase() });
   if (!u || !(await bcrypt.compare(req.body.password || '', u.password))) return res.status(400).json({ error: 'Wrong email or password' });
   res.json({ token: sign(u), user: pub(u) });
 }));
@@ -64,7 +70,7 @@ for (const [path, Model] of [['videos', Video], ['articles', Article]]) {
 // ---- problems ----
 r.get('/problems', wrap(async (_, res) => res.json(await Problem.find().select('title level tag source company').sort('_id'))));
 r.get('/problems/:id', wrap(async (req, res) => {
-  const p = await Problem.findById(req.params.id).lean();
+  const p = req.previewProblem || await Problem.findById(req.params.id).lean();
   if (!p) return res.status(404).json({ error: 'Problem not found' });
   const { tests, ...rest } = p;
   res.json({ ...rest, sample: tests[0], total: tests.length });
@@ -83,13 +89,14 @@ r.post('/problems/:id/run', optionalAuth, wrap(async (req, res) => {
   const { language, code, day, round } = req.body;
   let task;
   if (round !== undefined) {
+    if (req.previewProblem) return res.status(503).json({error:'Ranked play is not available yet.'});
     if (!req.user) return res.status(401).json({ error: 'Log in to compete' });
     const event = await currentRound(received);
     task = event.problems.find(p => String(p._id) === req.params.id);
     if (round !== event.round || !task) return res.status(409).json({ error: 'Round closed. Return to the arena.' });
   }
   if (typeof code !== "string" || !code || code.length > 20000) return res.status(400).json({ error: 'Code is empty or too long' });
-  const p = await Problem.findById(req.params.id);
+  const p = req.previewProblem || await Problem.findById(req.params.id);
   if (!p) return res.status(404).json({ error: 'Problem not found' });
   const out = await runCode(language, code, p.tests.map((t) => t.input));
   if (out.error) return res.json({ error: out.error });
@@ -139,9 +146,9 @@ r.get('/leaderboard', wrap(async (_, res) => res.json(await User.aggregate([
 ]))));
 
 // ---- mock test ----
-r.get('/quiz', wrap(async (_, res) => res.json(await Question.find().select('q options topic'))));
+r.get('/quiz', wrap(async (_, res) => res.json(req.previewQuiz ? req.previewQuiz.map(({_id,q,options,topic})=>({_id,q,options,topic})) : await Question.find().select('q options topic'))));
 r.post('/quiz/submit', optionalAuth, wrap(async (req, res) => {
-  const qs = await Question.find();
+  const qs = req.previewQuiz || await Question.find();
   const a = req.body.answers || {};
   const detail = qs.map((q) => ({ id: q._id, q: q.q, options: q.options, correct: q.answer, mine: a[q._id] ?? null, why: q.why }));
   const score = detail.filter((d) => d.mine === d.correct).length;
@@ -154,7 +161,7 @@ r.post('/quiz/submit', optionalAuth, wrap(async (req, res) => {
 
 // ---- question bank (the 550 question list) ----
 r.get('/bank', wrap(async (_, res) => {
-  const probs = await Problem.find({ title: { $in: Object.keys(LINKS) } }).select('title');
+  const probs = req.previewPool || await Problem.find({ title: { $in: Object.keys(LINKS) } }).select('title');
   const byTitle = Object.fromEntries(probs.map((p) => [p.title, String(p._id)]));
   const byNumber = {};
   for (const [title, nums] of Object.entries(LINKS)) for (const n of nums) if (byTitle[title] && !byNumber[n]) byNumber[n] = byTitle[title];

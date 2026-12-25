@@ -21,7 +21,7 @@
 .list .item{align-items:center;gap:12px}
 .list .item:hover{background:#ffaf7308}
 .bar i{background:linear-gradient(90deg,#ba8ef7,#ff9e62)}
-.tracks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .tracks button{display:flex;flex-direction:column;gap:7px;text-align:left;background:#201e2f;padding:15px;color:inherit;border:1px solid var(--line);border-radius:14px;transition:transform .18s}
 .tracks button:hover{transform:translateY(-3px);border-color:var(--vi)}
 .tracks button[aria-pressed=true]{border-color:var(--cy);background:#392633}

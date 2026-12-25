@@ -36,7 +36,7 @@ export default function Arena() {
   }, []);
   const rank = event?.players.findIndex(p => p.id === user?.id);
   const me = event?.players[rank];
-  const url = p => user ? '/practice/' + p._id + '?round=' + event.round : '/login?arena';
+  const url = p => event.preview ? '/practice/'+p._id : user ? '/practice/' + p._id + '?round=' + event.round : '/login?arena';
   const next = event?.problems.find(p => !me?.solved.includes(p._id));
   return <section className="arena">
     <div className={'banner'+(paused?' paused':'')}>
@@ -45,22 +45,23 @@ export default function Arena() {
       <div className="clock">{event ? <>ENDS IN <Countdown deadline={event.deadline}/></> : 'DAILY CONTEST'}</div>
       <h1>Daily <em>Sprint</em></h1>
       <p>Three problems. 600 points. A fresh start at midnight UTC.</p>
-      {next && <Link className="btn" to={url(next)}>{!user ? 'Log in to compete' : me ? 'Continue sprint' : 'Start sprint'} &rarr;</Link>}
+      {next && <Link className="btn" to={url(next)}>{event.preview ? 'Solve as guest' : !user ? 'Log in to compete' : me ? 'Continue sprint' : 'Start sprint'} &rarr;</Link>}
       {event && !next && <b>All three solved!</b>}
       <Link className="ghost" to="/practice">Practice</Link>
     </div>
+    {event?.preview && <p role="status">Practice mode &middot; Guest submissions are open. Accounts and ranked events are pending database setup.</p>}
     <div className="events">
-      <Link to="/cup"><i>01</i><span>Placement Cup<small>6 questions &middot; 5 minutes</small></span><b>&#8599;</b></Link>
+      <Link to={event?.preview?"/duel":"/cup"}><i>01</i><span>{event?.preview?"Beat my score":"Placement Cup"}<small>6 questions &middot; 5 minutes</small></span><b>&#8599;</b></Link>
       <Link to="/placement"><i>02</i><span>Interview prep<small>6 companies &middot; 48 questions</small></span><b>&#8599;</b></Link>
     </div>
     {error && <p role="alert">Standings unavailable. Retrying automatically.</p>}
     {!event && !error && <p>Loading round...</p>}
     {event && <>
-      <div className="metrics">
+      {!event.preview && <div className="metrics">
         <div>Your score <b>{me?.score || 0} / 600</b></div>
         <div>Your rank <b>{me ? '#' + (rank+1) : '--'}</b></div>
         <div>Solved <b>{me?.solved.length || 0} / 3</b></div>
-      </div>
+      </div>}
       <div className="boards">
         <div><h2>Today's problems</h2>
           {event.problems.map((p,i) => <Link className="task" to={url(p)} key={p._id}>
@@ -68,9 +69,9 @@ export default function Arena() {
             <div>{p.title}<small><span className={p.level}>{p.level}</span> &middot; {p.tag}</small></div>
             <strong>{me?.solved.includes(p._id) ? 'Solved' : p.points + ' pts'}</strong>
           </Link>)}
-          <p className="muted">Submit through the arena to score once per problem. Ties go to the earlier final scoring submission. Practice submissions are separate.</p>
+          {!event.preview && <p className="muted">Submit through the arena to score once per problem. Ties go to the earlier final scoring submission. Practice submissions are separate.</p>}
         </div>
-        <div><h2>Standings <small>{event.players.length} ranked</small></h2>
+        {event.preview ? <div><h2>Challenge a friend</h2><div className="panel"><p>Answer six questions and share a score link. Your friend gets the same questions until midnight UTC.</p><Link to="/duel" className="btn">Start a challenge</Link></div></div> : <div><h2>Standings <small>{event.players.length} ranked</small></h2>
           <div className="ladder">
             {!event.players.length && <p>First place is open. Solve a problem to claim it.</p>}
             {event.players.map((p,i) => <div className={i===rank?'mine':''} key={p.id}>
@@ -78,7 +79,7 @@ export default function Arena() {
             </div>)}
           </div>
           <p className="muted">Updates every 15 seconds</p>
-        </div>
+        </div>}
       </div>
     </>}
   </section>;

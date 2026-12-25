@@ -6,7 +6,7 @@ const P = (title, level, tag, statement, constraints, hints, tests) => ({
 });
 const Q = (topic, q, options, answer, why) => ({ topic, q, options, answer, why });
 
-export async function seed() {
+export function catalog() {
   {
     const base = [
       P('Sum of two numbers', 'easy', 'Basics', 'Read two integers a and b on one line. Print their sum.', '-10^9 ≤ a, b ≤ 10^9 (use long in Java and long long in C/C++)',
@@ -53,13 +53,12 @@ export async function seed() {
         [['2\n', '2'], ['3\n', '3'], ['5\n', '8'], ['10\n', '89']]),
     ];
     const extra = JSON.parse(fs.readFileSync(new URL('./problems.json', import.meta.url), 'utf8'));
-    const have = new Set((await Problem.find().select('title')).map((p) => p.title));
     const company = JSON.parse(fs.readFileSync(new URL('./company.json', import.meta.url), 'utf8'));
-    const fresh = [...base, ...extra, ...company].filter((p) => !have.has(p.title));
-    if (fresh.length) { await Problem.insertMany(fresh); console.log('Added ' + fresh.length + ' problems'); }
+    return [...base, ...extra, ...company];
   }
-  if (!(await Question.countDocuments())) {
-    await Question.insertMany([
+}
+export function quizBank() {
+  return [
       Q('OS', 'Which scheduling algorithm can starve long processes?', ['Round Robin', 'Shortest Job First', 'First Come First Served', 'None of these'], 1, 'Short jobs keep arriving and jump the queue, so a long job may wait forever.'),
       Q('OS', 'Which is NOT a necessary condition for deadlock?', ['Mutual exclusion', 'Hold and wait', 'Preemption', 'Circular wait'], 2, 'Deadlock needs NO preemption. Being able to preempt resources breaks deadlock.'),
       Q('DBMS', 'Which normal form removes partial dependency?', ['1NF', '2NF', '3NF', 'BCNF'], 1, '2NF requires that no non-key column depends on only part of a composite key.'),
@@ -68,7 +67,15 @@ export async function seed() {
       Q('OOPs', 'A derived class giving its own version of a base class method is called?', ['Encapsulation', 'Method overriding', 'Abstraction', 'Method hiding of fields'], 1, 'Overriding lets the child class replace the parent behaviour (runtime polymorphism).'),
       Q('DSA', 'What is the time complexity of binary search on a sorted array?', ['O(n)', 'O(log n)', 'O(n log n)', 'O(1)'], 1, 'Each step halves the search range.'),
       Q('DSA', 'Which data structure does breadth-first search use?', ['Stack', 'Queue', 'Heap', 'Hash map'], 1, 'A queue visits nodes level by level, first in first out.'),
-    ]);
-    console.log('Seeded quiz');
+    ];
+}
+
+export async function seed() {
+  for (const [Model, key, items] of [[Problem,'title',catalog()], [Question,'q',quizBank()]]) {
+    const present = new Set(await Model.distinct(key));
+    const ops = items.filter(item=>!present.has(item[key])).map(item=>({
+      updateOne: { filter: { [key]:item[key] }, update: { $setOnInsert:item }, upsert:true }
+    }));
+    if(ops.length) await Model.bulkWrite(ops);
   }
 }

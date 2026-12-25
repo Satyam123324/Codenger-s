@@ -15,7 +15,7 @@ export default function Solve() {
   const { user, refresh } = useAuth();
   const [p, setP] = useState(null);
   const [all, setAll] = useState([]);
-  const [lang, setLang] = useState(localStorage.getItem('lang') || 'python');
+  const [lang, setLang] = useState(LANGS.find(([key])=>key===localStorage.getItem('lang'))?.[0] || LANGS[0][0]);
   const [codes, setCodes] = useState({});
   const [res, setRes] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -103,7 +103,8 @@ export default function Solve() {
         ) : <p><Link to="/login">Log in</Link> to keep notes for each problem.</p>)}
       </div>
       <div className="panel"><h3>Solution editor</h3>
-        <div className="tabs">
+        {LANGS.length===1 && <p className="muted">JavaScript sandbox &middot; Use the provided stdin reader and console.log.</p>}
+          <div className="tabs">
           {LANGS.map(([k, name]) => <button key={k} className={lang === k ? 'on' : ''} onClick={() => pick(k)}>{name}</button>)}
         </div>
         <textarea spellCheck="false" value={code} onChange={(e) => setCode(e.target.value)} onKeyDown={tab} />
@@ -117,7 +118,7 @@ export default function Solve() {
                 {!t.ok && <pre>{t.sample && !t.msg ? `input: ${t.input}\nexpected: ${t.expected}\ngot: ${t.got}` : t.msg || 'Wrong answer'}</pre>}
               </div>
             ))}
-            {res.passed && <div className="ok big">All tests passed. {res.scored ? <Link to='/'>Counted in standings. View rank</Link> : user ? 'Saved to your progress.' : 'Log in to save your progress.'}</div>}
+            {res.passed && <div className="ok big">All tests passed. {res.scored ? <Link to='/'>Counted in standings. View rank</Link> : user ? 'Saved to your progress.' : id.startsWith('preview-') ? 'Guest solution accepted.' : 'Log in to save your progress.'}</div>}
           </div>
         )}
       </div>

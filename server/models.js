@@ -24,13 +24,13 @@ export const Article = model('Article', new Schema({
 }, { timestamps: true }));
 
 export const Problem = model('Problem', new Schema({
-  title: String, level: String, company: String, tag: String, source: String, statement: String, constraints: String,
+  title: {type:String,unique:true}, level: String, company: String, tag: String, source: String, statement: String, constraints: String,
   hints: [String],
   tests: [{ input: String, output: String }],
 }));
 
 export const Question = model('Question', new Schema({
-  q: String, options: [String], answer: Number, topic: String, why: String,
+  q: {type:String,unique:true}, options: [String], answer: Number, topic: String, why: String,
 }));
 
 export const Post = model('Post', new Schema({

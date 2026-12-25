@@ -9,6 +9,16 @@ import { seed } from './seed.js';
 
 // Reference submissions use small-instance algorithms to independently verify fixtures.
 const reference = {
+  'Palette changes':'return a.filter((x,j)=>j>0&&x!==a[j-1]).length',
+  'Gallery balance':'let r=sum(a),l=0;for(let j=0;j<n;j++){r-=a[j];if(l===r)return j+1;l+=a[j]}return -1',
+  'Canvas skyline':'let best=0;for(let j=0;j<n;j++){let h=Infinity;for(let t=j;t<n;t++){h=Math.min(h,a[t]);best=Math.max(best,h*(t-j+1))}}return best',
+  'Sale markdown':'let peak=0,best=0;for(let v of a){peak=Math.max(peak,v);best=Math.max(best,peak-v)}return best',
+  'Coupon streak':'let l=0,best=0,last=new Map();for(let j=0;j<n;j++){l=Math.max(l,last.get(a[j])||0);last.set(a[j],j+1);best=Math.max(best,j-l+1)}return best',
+  'Dispatch inversions':'let ans=0;for(let j=0;j<n;j++)for(let t=0;t<j;t++)if(a[t]>a[j])ans++;return ans',
+  'Peak pickup minute':'let best=0;for(let j=1;j<n;j++)if(a[j]>a[best])best=j;return best+1',
+  'Circular fuel credits':'let start=0,b=0,c=Math.floor(sum(a)/n);for(let j=0;j<n;j++){b+=a[j]-c;if(b<0){start=j+1;b=0}}return start+1',
+  'Tunnel signal span':'let ans=Array(n).fill(0);for(let j=0;j<n;j++){let h=Infinity;for(let t=j;t<n;t++){h=Math.min(h,a[t]);ans[t-j]=Math.max(ans[t-j],h)}}return ans.join(" ")',
+
   'Warehouse overflow': 'return a.reduce((s,v)=>s+Math.max(v-k,0),0)',
   'Cart pair offers': 'let pairs=0; for(let i=0;i<n;i++) for(let j=0;j<i;j++) pairs+=a[i]+a[j]===k; return pairs',
   'Fleet partition': 'return partition(Math.min,Math.max, b=>sum(b))',
@@ -76,9 +86,9 @@ test('company coding tracks accept reference submissions and persist progress',a
   }
   token=(await request('/auth/register',{name:'QA',email:'qa@example.org',password:'testonly'})).token;
   const pool=(await request('/problems')).filter(p=>p.company);
-  assert.equal(pool.length,18);
+  assert.equal(pool.length,27);
   const names=new Set(pool.map(p=>p.company));
-  assert.equal(names.size,6);
+  assert.equal(names.size,9);
   for(const name of names)assert.deepEqual(pool.filter(p=>p.company===name).map(p=>p.level).sort(),['easy','hard','medium']);
   for(const p of pool){
     const path='/problems/'+p._id;
@@ -89,5 +99,5 @@ test('company coding tracks accept reference submissions and persist progress',a
     const verdict=await request(path+'/run',{language:'javascript',code});
     assert.ok(verdict.passed,p.title+' '+JSON.stringify(verdict));
   }
-  assert.equal((await request('/me')).solved.length,18);
+  assert.equal((await request('/me')).solved.length,27);
 });

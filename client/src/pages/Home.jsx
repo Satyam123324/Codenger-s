@@ -3,14 +3,14 @@ import { Link } from 'react-router-dom';
 import { api, CHANNEL } from '../api';
 
 const MODS = [
-  ['Company coding', 'Solve original coding challenges across six tracks.', '/practice?company=all'],
+  ['Company coding', 'Solve original coding challenges across nine tracks.', '/practice?company=all'],
   ['Interview prep', 'Review aptitude and core subjects with explanations.', '/placement'],
   ['Placement Cup', 'Take on a five-minute daily competition.', '/cup'],
   ['Articles', 'Read topic guides and study notes.', '/articles'],
   ['Video lessons', 'Watch the Codenger’s lessons with notes beside each one.', '/learn'],
   ['Problem sheet', 'Topic-wise problems with hints, notes and revision stars.', '/practice'],
   ['Question bank', 'All 550 questions from arrays to advanced graphs and DP, with progress ticks.', '/bank'],
-  ['Online compiler', 'Run C, C++, Java, JavaScript and Python with custom input.', '/compiler'],
+  ['Online compiler', 'Test your program with custom input.', '/compiler'],
   ['Study plan', 'Tell us your goal and hours. Get a week-by-week plan.', '/plan'],
   ['Mock test', 'Timed core CS quiz on OS, DBMS, networks and OOP.', '/mock-test'],
   ['Community', 'Share interview experiences, ask doubts, climb the board.', '/community'],

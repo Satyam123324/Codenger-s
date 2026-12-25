@@ -1,3 +1,4 @@
+import Duel from './Duel';
 import { useEffect, useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../auth';
@@ -45,6 +46,7 @@ export default function Cup(){
     }
   },[active,left,busy]);
   if(!data) return <p>{error || 'Loading cup...'}</p>;
+  if(data.preview) return <Duel/>;
   const expired = data.deadline && !active && !data.finished;
   return <>
     <div className="intro">

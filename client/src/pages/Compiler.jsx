@@ -3,7 +3,7 @@ import { api } from '../api';
 import { LANGS, STARTERS } from '../starters';
 
 export default function Compiler() {
-  const [lang, setLang] = useState(localStorage.getItem('lang') || 'python');
+  const [lang, setLang] = useState(LANGS.find(([key])=>key===localStorage.getItem('lang'))?.[0] || LANGS[0][0]);
   const [codes, setCodes] = useState({});
   const [input, setInput] = useState('');
   const [out, setOut] = useState(null);
@@ -19,7 +19,8 @@ export default function Compiler() {
     <>
       
       <div className="workbench"><div className="panel">
-        <div className="tabs">
+        {LANGS.length===1 && <p className="muted">JavaScript sandbox &middot; Use the provided stdin reader and console.log.</p>}
+          <div className="tabs">
           {LANGS.map(([k, name]) => <button key={k} className={lang === k ? 'on' : ''} onClick={() => { setLang(k); setOut(null); }}>{name}</button>)}
         </div>
         <textarea spellCheck="false" value={code} onChange={(e) => setCodes({ ...codes, [lang]: e.target.value })} />

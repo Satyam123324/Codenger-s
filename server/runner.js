@@ -31,6 +31,10 @@ function exec(cmd, args, { cwd, input = '', timeout }) {
 export async function runCode(lang, code, inputs) {
   if (!Object.hasOwn(LANGS, lang)) return { error: 'Unsupported language' };
   if (process.env.JUDGE_URL) return remoteJudge(lang, code, inputs);
+  if (process.env.NODE_ENV === 'production' && lang === 'javascript') {
+    const {judgeJS} = await import('./sandbox.js');
+    return judgeJS(code,inputs);
+  }
   if (process.env.NODE_ENV === 'production') return { error: 'Configure an isolated judge to enable submissions.' };
   const L = LANGS[lang];
   if (!L) return { error: 'Unsupported language' };

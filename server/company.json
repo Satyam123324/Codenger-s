@@ -808,5 +808,410 @@
         "output": "74"
       }
     ]
+  },
+  {
+    "company": "Adobe",
+    "level": "easy",
+    "title": "Palette changes",
+    "tag": "Arrays",
+    "statement": "Each value is a color ID in a row of pixels. Print how many adjacent pairs have different colors.\n\nInput\nThe first line contains n. The second line contains n space-separated positive integers.\n\nOutput\nPrint one integer.",
+    "constraints": "1 <= n <= 100000, 1 <= each value <= 10000. Use 64-bit totals.",
+    "hints": [
+      "Compare every pixel after the first with its immediate predecessor."
+    ],
+    "tests": [
+      {
+        "input": "7\n6 2 5 4 5 1 6\n",
+        "output": "6"
+      },
+      {
+        "input": "1\n5\n",
+        "output": "0"
+      },
+      {
+        "input": "4\n3 3 3 3\n",
+        "output": "0"
+      },
+      {
+        "input": "5\n1 2 3 4 5\n",
+        "output": "4"
+      },
+      {
+        "input": "5\n9 7 4 2 1\n",
+        "output": "4"
+      },
+      {
+        "input": "5\n1 4 2 4 1\n",
+        "output": "4"
+      },
+      {
+        "input": "9\n10000 1 3 1 10000 15 7 1 1\n",
+        "output": "7"
+      },
+      {
+        "input": "16\n2 8 8 7 6 3 5 2 6 6 9 7 1 7 1 8\n",
+        "output": "13"
+      }
+    ]
+  },
+  {
+    "company": "Adobe",
+    "level": "medium",
+    "title": "Gallery balance",
+    "tag": "Prefix sums",
+    "statement": "Find the first one-based index where the sum of the image widths strictly to its left equals the sum strictly to its right. Print -1 if there is no such index. Empty sides have sum zero.\n\nInput\nThe first line contains n. The second line contains n space-separated positive integers.\n\nOutput\nPrint one integer.",
+    "constraints": "1 <= n <= 100000, 1 <= each value <= 10000. Use 64-bit totals.",
+    "hints": [
+      "Maintain a running left sum and subtract the current width from the remaining sum before comparing."
+    ],
+    "tests": [
+      {
+        "input": "5\n1 4 2 4 1\n",
+        "output": "3"
+      },
+      {
+        "input": "1\n5\n",
+        "output": "1"
+      },
+      {
+        "input": "4\n3 3 3 3\n",
+        "output": "-1"
+      },
+      {
+        "input": "5\n1 2 3 4 5\n",
+        "output": "-1"
+      },
+      {
+        "input": "5\n9 7 4 2 1\n",
+        "output": "-1"
+      },
+      {
+        "input": "7\n6 2 5 4 5 1 6\n",
+        "output": "-1"
+      },
+      {
+        "input": "9\n10000 1 3 1 10000 15 7 1 1\n",
+        "output": "-1"
+      },
+      {
+        "input": "16\n2 8 8 7 6 3 5 2 6 6 9 7 1 7 1 8\n",
+        "output": "-1"
+      }
+    ]
+  },
+  {
+    "company": "Adobe",
+    "level": "hard",
+    "title": "Canvas skyline",
+    "tag": "Monotonic stack",
+    "statement": "A skyline consists of adjacent bars of unit width with the given heights. Print the largest area of an axis-aligned rectangle that fits entirely below the skyline and above its baseline.\n\nInput\nThe first line contains n. The second line contains n space-separated positive integers.\n\nOutput\nPrint one integer.",
+    "constraints": "1 <= n <= 100000, 1 <= each value <= 10000. Use 64-bit totals.",
+    "hints": [
+      "Maintain a stack of increasing bar heights and their earliest valid positions. Flush the stack with a zero-height sentinel."
+    ],
+    "tests": [
+      {
+        "input": "7\n6 2 5 4 5 1 6\n",
+        "output": "12"
+      },
+      {
+        "input": "1\n5\n",
+        "output": "5"
+      },
+      {
+        "input": "4\n3 3 3 3\n",
+        "output": "12"
+      },
+      {
+        "input": "5\n1 2 3 4 5\n",
+        "output": "9"
+      },
+      {
+        "input": "5\n9 7 4 2 1\n",
+        "output": "14"
+      },
+      {
+        "input": "5\n1 4 2 4 1\n",
+        "output": "6"
+      },
+      {
+        "input": "9\n10000 1 3 1 10000 15 7 1 1\n",
+        "output": "10000"
+      },
+      {
+        "input": "16\n2 8 8 7 6 3 5 2 6 6 9 7 1 7 1 8\n",
+        "output": "24"
+      }
+    ]
+  },
+  {
+    "company": "Flipkart",
+    "level": "easy",
+    "title": "Sale markdown",
+    "tag": "Greedy",
+    "statement": "The array gives daily prices. Print the largest price drop from any earlier day to a later day, or zero if there is no drop.\n\nInput\nThe first line contains n. The second line contains n space-separated positive integers.\n\nOutput\nPrint one integer.",
+    "constraints": "1 <= n <= 100000, 1 <= each value <= 10000. Use 64-bit totals.",
+    "hints": [
+      "Remember the highest price seen before each day."
+    ],
+    "tests": [
+      {
+        "input": "7\n6 2 5 4 5 1 6\n",
+        "output": "5"
+      },
+      {
+        "input": "1\n5\n",
+        "output": "0"
+      },
+      {
+        "input": "4\n3 3 3 3\n",
+        "output": "0"
+      },
+      {
+        "input": "5\n1 2 3 4 5\n",
+        "output": "0"
+      },
+      {
+        "input": "5\n9 7 4 2 1\n",
+        "output": "8"
+      },
+      {
+        "input": "5\n1 4 2 4 1\n",
+        "output": "3"
+      },
+      {
+        "input": "9\n10000 1 3 1 10000 15 7 1 1\n",
+        "output": "9999"
+      },
+      {
+        "input": "16\n2 8 8 7 6 3 5 2 6 6 9 7 1 7 1 8\n",
+        "output": "8"
+      }
+    ]
+  },
+  {
+    "company": "Flipkart",
+    "level": "medium",
+    "title": "Coupon streak",
+    "tag": "Sliding window",
+    "statement": "Each purchase carries a coupon ID. Print the longest length of a contiguous sequence in which no coupon ID is repeated.\n\nInput\nThe first line contains n. The second line contains n space-separated positive integers.\n\nOutput\nPrint one integer.",
+    "constraints": "1 <= n <= 100000, 1 <= each value <= 10000. Use 64-bit totals.",
+    "hints": [
+      "Track the most recent position of every ID. Advance the left boundary when the same ID is already in the window."
+    ],
+    "tests": [
+      {
+        "input": "7\n6 2 5 4 5 1 6\n",
+        "output": "4"
+      },
+      {
+        "input": "1\n5\n",
+        "output": "1"
+      },
+      {
+        "input": "4\n3 3 3 3\n",
+        "output": "1"
+      },
+      {
+        "input": "5\n1 2 3 4 5\n",
+        "output": "5"
+      },
+      {
+        "input": "5\n9 7 4 2 1\n",
+        "output": "5"
+      },
+      {
+        "input": "5\n1 4 2 4 1\n",
+        "output": "3"
+      },
+      {
+        "input": "9\n10000 1 3 1 10000 15 7 1 1\n",
+        "output": "5"
+      },
+      {
+        "input": "16\n2 8 8 7 6 3 5 2 6 6 9 7 1 7 1 8\n",
+        "output": "6"
+      }
+    ]
+  },
+  {
+    "company": "Flipkart",
+    "level": "hard",
+    "title": "Dispatch inversions",
+    "tag": "Merge sort",
+    "statement": "The numbers represent planned delivery priorities. Count pairs of positions i less than j where the value at i is strictly greater than the value at j.\n\nInput\nThe first line contains n. The second line contains n space-separated positive integers.\n\nOutput\nPrint one integer.",
+    "constraints": "1 <= n <= 100000, 1 <= each value <= 10000. Use 64-bit totals.",
+    "hints": [
+      "During a sorted merge, when the right item is smaller, count the unmerged elements on the left."
+    ],
+    "tests": [
+      {
+        "input": "7\n6 2 5 4 5 1 6\n",
+        "output": "10"
+      },
+      {
+        "input": "1\n5\n",
+        "output": "0"
+      },
+      {
+        "input": "4\n3 3 3 3\n",
+        "output": "0"
+      },
+      {
+        "input": "5\n1 2 3 4 5\n",
+        "output": "0"
+      },
+      {
+        "input": "5\n9 7 4 2 1\n",
+        "output": "10"
+      },
+      {
+        "input": "5\n1 4 2 4 1\n",
+        "output": "4"
+      },
+      {
+        "input": "9\n10000 1 3 1 10000 15 7 1 1\n",
+        "output": "19"
+      },
+      {
+        "input": "16\n2 8 8 7 6 3 5 2 6 6 9 7 1 7 1 8\n",
+        "output": "57"
+      }
+    ]
+  },
+  {
+    "company": "Uber",
+    "level": "easy",
+    "title": "Peak pickup minute",
+    "tag": "Arrays",
+    "statement": "Each entry counts ride requests in a minute. Print the one-based index of the earliest minute with the most requests.\n\nInput\nThe first line contains n. The second line contains n space-separated positive integers.\n\nOutput\nPrint one integer.",
+    "constraints": "1 <= n <= 100000, 1 <= each value <= 10000. Use 64-bit totals.",
+    "hints": [
+      "Update the answer only when the count strictly increases."
+    ],
+    "tests": [
+      {
+        "input": "7\n6 2 5 4 5 1 6\n",
+        "output": "1"
+      },
+      {
+        "input": "1\n5\n",
+        "output": "1"
+      },
+      {
+        "input": "4\n3 3 3 3\n",
+        "output": "1"
+      },
+      {
+        "input": "5\n1 2 3 4 5\n",
+        "output": "5"
+      },
+      {
+        "input": "5\n9 7 4 2 1\n",
+        "output": "1"
+      },
+      {
+        "input": "5\n1 4 2 4 1\n",
+        "output": "2"
+      },
+      {
+        "input": "9\n10000 1 3 1 10000 15 7 1 1\n",
+        "output": "1"
+      },
+      {
+        "input": "16\n2 8 8 7 6 3 5 2 6 6 9 7 1 7 1 8\n",
+        "output": "11"
+      }
+    ]
+  },
+  {
+    "company": "Uber",
+    "level": "medium",
+    "title": "Circular fuel credits",
+    "tag": "Prefix sums",
+    "statement": "A circular route has one station per entry. Each station adds the given number of fuel credits. The cost of each leg equals the integer floor of the average credit over all stations. Starting with zero fuel, print the smallest one-based start index from which every leg can be paid after refueling. Unused credit carries over.\n\nInput\nThe first line contains n. The second line contains n space-separated positive integers.\n\nOutput\nPrint one integer.",
+    "constraints": "1 <= n <= 100000, 1 <= each value <= 10000. Use 64-bit totals.",
+    "hints": [
+      "Scan net credits minus leg cost. When the running balance becomes negative, discard all starts up to this point and reset."
+    ],
+    "tests": [
+      {
+        "input": "7\n6 2 5 4 5 1 6\n",
+        "output": "7"
+      },
+      {
+        "input": "1\n5\n",
+        "output": "1"
+      },
+      {
+        "input": "4\n3 3 3 3\n",
+        "output": "1"
+      },
+      {
+        "input": "5\n1 2 3 4 5\n",
+        "output": "3"
+      },
+      {
+        "input": "5\n9 7 4 2 1\n",
+        "output": "1"
+      },
+      {
+        "input": "5\n1 4 2 4 1\n",
+        "output": "2"
+      },
+      {
+        "input": "9\n10000 1 3 1 10000 15 7 1 1\n",
+        "output": "1"
+      },
+      {
+        "input": "16\n2 8 8 7 6 3 5 2 6 6 9 7 1 7 1 8\n",
+        "output": "2"
+      }
+    ]
+  },
+  {
+    "company": "Uber",
+    "level": "hard",
+    "title": "Tunnel signal span",
+    "tag": "Monotonic queue",
+    "statement": "Each entry is a signal strength. For every window length from 1 to n, find the minimum in each contiguous window of that length and print the maximum of these minima. Output n space-separated values.\n\nInput\nThe first line contains n. The second line contains n space-separated positive integers.\n\nOutput\nPrint the sequence of n answers.",
+    "constraints": "1 <= n <= 100000, 1 <= each value <= 10000. Use 64-bit totals.",
+    "hints": [
+      "For each value, use nearest strictly smaller neighbors to find its longest valid span. Fill gaps by propagating maxima from larger lengths to smaller lengths."
+    ],
+    "tests": [
+      {
+        "input": "7\n6 2 5 4 5 1 6\n",
+        "output": "6 4 4 2 2 1 1"
+      },
+      {
+        "input": "1\n5\n",
+        "output": "5"
+      },
+      {
+        "input": "4\n3 3 3 3\n",
+        "output": "3 3 3 3"
+      },
+      {
+        "input": "5\n1 2 3 4 5\n",
+        "output": "5 4 3 2 1"
+      },
+      {
+        "input": "5\n9 7 4 2 1\n",
+        "output": "9 7 4 2 1"
+      },
+      {
+        "input": "5\n1 4 2 4 1\n",
+        "output": "4 2 2 1 1"
+      },
+      {
+        "input": "9\n10000 1 3 1 10000 15 7 1 1\n",
+        "output": "10000 15 7 1 1 1 1 1 1"
+      },
+      {
+        "input": "16\n2 8 8 7 6 3 5 2 6 6 9 7 1 7 1 8\n",
+        "output": "9 8 7 6 3 3 2 2 2 2 2 2 1 1 1 1"
+      }
+    ]
   }
 ]

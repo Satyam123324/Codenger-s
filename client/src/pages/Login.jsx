@@ -1,8 +1,12 @@
+import { api } from '../api';
+import { useEffect } from 'react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth';
 
 export default function Login() {
+  const [preview,setPreview]=useState(false);
+  useEffect(()=>{if(import.meta.env.PROD) api('/health').then(d=>setPreview(d.accounts===false)).catch(()=>{});},[]);
   const { login } = useAuth();
   const nav = useNavigate();
   const [reg, setReg] = useState(false);
@@ -14,6 +18,7 @@ export default function Login() {
     try { await login(reg ? '/auth/register' : '/auth/login', f); nav(window.location.search === '?cup' ? '/cup' : window.location.search === '?arena' ? '/' : '/dashboard'); }
     catch (x) { setErr(x.message); }
   };
+  if(preview) return <div className="panel"><h2>Guest practice is open</h2><p>Account registration and saved rankings are pending database setup.</p><button className="btn" onClick={()=>nav('/duel')}>Start a guest challenge</button></div>;
   return (
     <form className="panel form" onSubmit={submit}>
       <h2>{reg ? 'Create account' : 'Log in'}</h2>

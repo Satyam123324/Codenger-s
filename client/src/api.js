@@ -7,7 +7,7 @@ export async function api(path, opts = {}) {
     headers: { 'Content-Type': 'application/json', ...(token && { Authorization: 'Bearer ' + token }) },
     body: opts.body ? JSON.stringify(opts.body) : undefined,
   });
-  const data = await res.json();
+  const data = await res.json().catch(()=>({error:'Service unavailable. Try again shortly.'}));
   if (!res.ok) throw new Error(data.error || 'Request failed');
   return data;
 }
