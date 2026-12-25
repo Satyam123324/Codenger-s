@@ -1,0 +1,96 @@
+:root{--bg:#100f18;--panel:#1b1927;--line:#353146;--cy:#ff9e62;--vi:#b298ff;--mu:#b1aabe;--tx:#fcf9ff;--am:#ffd36e}
+body{background:var(--bg)}
+main{max-width:1170px;padding-top:30px}
+.pit,.pit nav,.logo,.tools,.events a,.lap,.finish{display:flex;align-items:center}
+.pit{position:sticky;top:0;z-index:25;background:#12111bf5;backdrop-filter:blur(16px);padding:0 max(4%,calc(50% - 563px));border-bottom:1px solid var(--line);gap:24px;min-height:76px}
+.logo{font-size:23px;letter-spacing:-1px;font-weight:700;text-decoration:none;margin-right:auto}
+.logo svg,.logo span,.pit .active,.pit nav a:hover,.more:hover{color:var(--cy)}
+.logo svg{margin-right:9px}
+.pit nav{gap:24px;white-space:nowrap}
+.pit nav a,.more,.fly a{font-size:15px;color:#d4cedf;font-weight:500;text-decoration:none}
+.pit nav a{padding:24px 0;border-bottom:2px solid transparent}
+.pit nav a.active{border-color:var(--cy)}
+.more{padding:8px 0;background:none;border:0}
+.tools{position:relative}
+.fly{position:absolute;top:100%;right:0;display:grid;grid-template-columns:1fr 1fr;background:#211e30;border:1px solid #453d58;border-radius:14px;width:340px;padding:10px;box-shadow:0 18px 60px #080611bd}
+.fly a{padding:10px;border-radius:7px}
+.fly a:hover{background:#353049}
+.pit .btn,.pit .ghost{padding:8px 18px}
+.btn,.btn:hover{background:var(--cy);color:#221526;border-radius:10px}
+.ghost{border-radius:10px}
+.banner,.intro{background:linear-gradient(110deg,#28203d,#1c1831);border:1px solid #49385c;border-radius:22px;padding:40px 44px;overflow:hidden}
+.banner{min-height:330px;display:block}
+.track{position:absolute;right:0;top:0;width:60%;height:100%;z-index:-1;mask-image:linear-gradient(to right,transparent,#000 30%)}
+.banner h1,.intro h1{font:700 clamp(44px,6vw,78px)/1.1 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.065em;margin:18px 0 10px}
+.banner em{color:var(--cy)}
+.clock,.intro small,.question small{font:600 13px monospace;letter-spacing:.09em;color:#d4bfff}
+.clock:before{content:'';display:inline-block;background:#8bffc9;width:8px;height:8px;box-shadow:0 0 12px #67ffc3;border-radius:50%;margin-right:10px}
+.clock strong{color:#fff}
+.banner p,.intro p{max-width:370px;color:#ded6ea;margin:0 0 24px}
+.intro p{max-width:600px}
+.banner .ghost,.intro .ghost{margin-left:12px;border-color:#776887}
+.motion{position:absolute;bottom:16px;right:16px;background:#171329bb;color:white;border-radius:50px;border:1px solid #ffffff55;min-width:34px;height:34px}
+.coupe{animation:suspension .85s ease-in-out infinite alternate}
+.rush{animation:drive .63s linear infinite}
+.comet{animation:stars 6s linear infinite}
+@keyframes suspension{to{transform:translate(1px,3px)}}
+@keyframes drive{to{stroke-dashoffset:-68}}
+@keyframes stars{0%{transform:translate(95px,-30px);opacity:0}10%{opacity:.85}40%,100%{transform:translate(-160px,51px);opacity:0}}
+.paused *{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.motion{display:none}.track *{animation:none}}
+.events,.filters,.question>div{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.events a{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:18px 22px;text-decoration:none;gap:16px;font-size:19px;font-weight:700;transition:transform .2s,border-color .2s}
+.events a:hover{transform:translateY(-3px);border-color:#ba98ff}
+.events small{display:block;color:var(--mu);font-size:14px;font-weight:400}
+.events b{margin-left:auto;color:#d3bdff}
+.events i,.task b{background:#393053;color:#cfb7ff;border-radius:10px;padding:10px 14px}
+.events a:first-child i{background:#472b2b;color:var(--cy)}
+.metrics{gap:14px;margin:18px 0}
+.metrics div{display:flex;align-items:center;justify-content:space-between;background:none;border:0;padding:6px 20px;border-radius:0;border-right:1px solid var(--line)}
+.metrics div:last-child{border:0}
+.task .easy,.question p,.lap strong{color:#83edbb}
+.task .medium{color:var(--am)}.task .hard{color:#ff859b}
+.filters{grid-template-columns:1fr 1fr 1.5fr auto}
+.filters>*{min-width:0}
+.filters input,.filters select,.question button{background:#14121e;color:var(--tx);border:1px solid #443b56;border-radius:10px;padding:12px;text-align:left;font:inherit}
+.question h3{letter-spacing:0;margin:10px 0}
+.question button:hover:enabled,.question .picked{border-color:var(--cy);background:#392633}
+.question button:disabled{cursor:default}
+.question .right{border-color:#6bdeae;background:#183632}
+.question .wrong{border-color:#ff798e;background:#462030}
+.question p{margin-bottom:0}
+.lap,.finish{justify-content:space-between;gap:8px;padding:12px;border-bottom:1px solid var(--line)}
+.lap{position:sticky;top:76px;z-index:10;background:#262039;border-radius:12px;margin:15px 0}
+.finish b{overflow-wrap:anywhere}
+.finish span{white-space:nowrap}
+.intro{margin-bottom:20px}
+@media(max-width:1050px){
+.pit{flex-wrap:wrap;gap:0 18px;padding:12px 4% 0}
+.pit nav{order:4;width:100%;justify-content:center}
+.pit nav a{padding:12px 0}
+.lap{top:105px}
+.track{width:56%}
+.banner{padding:32px}
+.banner p{max-width:44%}
+}
+@media(max-width:760px){
+main{padding:16px 12px 60px}
+.pit{gap:0 11px;padding:10px 12px 0}
+.pit nav{justify-content:space-between;gap:6px}
+.pit nav a,.more{font-size:clamp(11px,3.35vw,14px)}
+.pit .btn,.pit .ghost{padding:7px 10px;font-size:14px}
+.logo{font-size:18px}.logo svg{width:26px;margin-right:4px}
+.fly{position:fixed;top:53px;right:12px;width:min(340px,94vw)}
+.banner,.intro{padding:24px 18px}
+.banner{padding-bottom:clamp(185px,53vw,320px)}
+.track{width:100%;height:clamp(185px,53vw,320px);top:auto;bottom:0;mask-image:linear-gradient(transparent,#000 22%)}
+.banner p{max-width:100%;margin-bottom:15px}
+.banner h1,.intro h1{font-size:clamp(36px,10vw,56px)}
+.events,.question>div{grid-template-columns:1fr;gap:9px}
+.events a{padding:12px;font-size:16px}
+.metrics div{display:block;padding:0 6px}
+.filters{grid-template-columns:1fr 1fr;gap:8px}
+.filters input,.filters select,.filters button,.lap button,.intro a,.intro button{padding:9px;font-size:14px}
+.lap{top:91px;font-size:14px}
+}
+@media(max-width:390px){.logo span{display:none}.banner .btn,.banner .ghost{font-size:14px;padding:9px}.pit nav a{font-size:11px}}

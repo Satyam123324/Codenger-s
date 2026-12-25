@@ -1,0 +1,674 @@
+[
+  {
+    "id": 0,
+    "company": "TCS",
+    "topic": "Quant",
+    "q": "A placement drive shortlists 35% of 240 applicants. One quarter of those shortlisted decline. How many attend?",
+    "options": [
+      "60",
+      "63",
+      "72",
+      "84"
+    ],
+    "answer": 1,
+    "why": "84 are shortlisted. Three quarters of 84 is 63."
+  },
+  {
+    "id": 1,
+    "company": "TCS",
+    "topic": "Logic",
+    "q": "A test issues ticket numbers 4, 9, 16, 25. Continuing consecutive squares, which ticket is two steps after 25?",
+    "options": [
+      "36",
+      "64",
+      "49",
+      "42"
+    ],
+    "answer": 2,
+    "why": "The next two squares are 6 squared and 7 squared."
+  },
+  {
+    "id": 2,
+    "company": "TCS",
+    "topic": "Quant",
+    "q": "Two printers finish a batch alone in 12 and 18 minutes. How long together at constant rates?",
+    "options": [
+      "6 min",
+      "7.2 min",
+      "15 min",
+      "8 min"
+    ],
+    "answer": 1,
+    "why": "Their combined rate is 5/36 of a batch per minute."
+  },
+  {
+    "id": 3,
+    "company": "TCS",
+    "topic": "Verbal",
+    "q": "Choose the correct verb. Each of the candidates ___ a unique link.",
+    "options": [
+      "receives",
+      "receive",
+      "receiving",
+      "have received"
+    ],
+    "answer": 0,
+    "why": "Each is the singular subject."
+  },
+  {
+    "id": 4,
+    "company": "TCS",
+    "topic": "Quant",
+    "q": "A stipend rises 20% and then falls 20%. What is the net change?",
+    "options": [
+      "No change",
+      "4% increase",
+      "8% decrease",
+      "4% decrease"
+    ],
+    "answer": 3,
+    "why": "Multiplying 1.2 by 0.8 gives 0.96."
+  },
+  {
+    "id": 5,
+    "company": "TCS",
+    "topic": "Logic",
+    "q": "All mentors are graduates. No graduate is a trainee. What must follow?",
+    "options": [
+      "Every graduate is a mentor",
+      "No mentor is a trainee",
+      "All trainees are mentors",
+      "Some mentors are trainees"
+    ],
+    "answer": 1,
+    "why": "Mentors belong to a group that excludes trainees."
+  },
+  {
+    "id": 6,
+    "company": "TCS",
+    "topic": "Quant",
+    "q": "Eight scores average 72. A ninth score brings the average to 74. Find it.",
+    "options": [
+      "88",
+      "92",
+      "82",
+      "90"
+    ],
+    "answer": 3,
+    "why": "Subtract the old total of 576 from 666."
+  },
+  {
+    "id": 7,
+    "company": "TCS",
+    "topic": "Logic",
+    "q": "A, B and C present once each. A goes after C and B goes before C. Who goes second?",
+    "options": [
+      "A",
+      "C",
+      "B",
+      "Cannot tell"
+    ],
+    "answer": 1,
+    "why": "The only valid order is B, C, A."
+  },
+  {
+    "id": 8,
+    "company": "Infosys",
+    "topic": "Logic",
+    "q": "Start x at 3. Repeat x = 2*x - 1 four times. What is x?",
+    "options": [
+      "31",
+      "17",
+      "47",
+      "33"
+    ],
+    "answer": 3,
+    "why": "The values are 5, 9, 17 and 33."
+  },
+  {
+    "id": 9,
+    "company": "Infosys",
+    "topic": "Quant",
+    "q": "A train 180 m long clears a pole in 12 seconds. Find its speed in km/h.",
+    "options": [
+      "15",
+      "45",
+      "54",
+      "60"
+    ],
+    "answer": 2,
+    "why": "15 metres per second multiplied by 3.6 gives 54."
+  },
+  {
+    "id": 10,
+    "company": "Infosys",
+    "topic": "DSA",
+    "q": "A zero-based array has 17 elements. Which index is exactly in the middle?",
+    "options": [
+      "8",
+      "9",
+      "7",
+      "10"
+    ],
+    "answer": 0,
+    "why": "Indices run from 0 through 16 with eight on each side."
+  },
+  {
+    "id": 11,
+    "company": "Infosys",
+    "topic": "Quant",
+    "q": "A bag holds 3 red and 2 blue tokens. Draw twice without replacement. Probability both are blue?",
+    "options": [
+      "1/5",
+      "1/10",
+      "4/25",
+      "1/4"
+    ],
+    "answer": 1,
+    "why": "Multiply 2/5 by 1/4."
+  },
+  {
+    "id": 12,
+    "company": "Infosys",
+    "topic": "Verbal",
+    "q": "Choose the clearest active rewrite of \"The report was checked by Mira.\"",
+    "options": [
+      "The report checked Mira.",
+      "Mira was checked.",
+      "Mira checked the report.",
+      "Mira checks the report."
+    ],
+    "answer": 2,
+    "why": "Keep Mira as the actor and retain the past tense."
+  },
+  {
+    "id": 13,
+    "company": "Infosys",
+    "topic": "Logic",
+    "q": "How many times does a loop run for i = 1 while i < 50, multiplying i by 3 each time?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": 1,
+    "why": "It visits 1, 3, 9 and 27 before reaching 81."
+  },
+  {
+    "id": 14,
+    "company": "Infosys",
+    "topic": "Quant",
+    "q": "Split 960 between two teams in the ratio 5 to 7. Find the larger share.",
+    "options": [
+      "560",
+      "540",
+      "480",
+      "600"
+    ],
+    "answer": 0,
+    "why": "Each of 12 parts is 80. Seven parts give 560."
+  },
+  {
+    "id": 15,
+    "company": "Infosys",
+    "topic": "DBMS",
+    "q": "A query returns the city column for 100 hires in 9 different cities with no nulls. How many rows does SELECT DISTINCT city return?",
+    "options": [
+      "9",
+      "100",
+      "91",
+      "1"
+    ],
+    "answer": 0,
+    "why": "DISTINCT keeps one row per unique city."
+  },
+  {
+    "id": 16,
+    "company": "Amazon",
+    "topic": "DSA",
+    "q": "A warehouse needs the smallest 10 weights from a stream using at most 10 stored weights. Which structure exposes the next weight to evict?",
+    "options": [
+      "Min-heap",
+      "FIFO queue",
+      "Stack",
+      "Max-heap"
+    ],
+    "answer": 3,
+    "why": "The largest retained weight is replaced whenever a smaller one arrives."
+  },
+  {
+    "id": 17,
+    "company": "Amazon",
+    "topic": "Design",
+    "q": "A checkout request succeeds but the client times out. What lets a retry reuse the same order safely?",
+    "options": [
+      "Always issue a fresh order ID",
+      "Shorten the timeout",
+      "Persist an idempotency key with the result",
+      "Use another server"
+    ],
+    "answer": 2,
+    "why": "A stored key lets the service return the original result for a repeat request."
+  },
+  {
+    "id": 18,
+    "company": "Amazon",
+    "topic": "DBMS",
+    "q": "Two customers try to reserve the final item. Which operation prevents selling below zero?",
+    "options": [
+      "Read then write without locking",
+      "Atomic decrement where stock > 0, check affected rows",
+      "Cache stock hourly",
+      "Retry every request twice"
+    ],
+    "answer": 1,
+    "why": "The database evaluates the guard with the update. Only the successful buyer changes a row."
+  },
+  {
+    "id": 19,
+    "company": "Amazon",
+    "topic": "DSA",
+    "q": "A delivery route graph has varying positive travel times. Which algorithm finds minimum time from one depot to every stop?",
+    "options": [
+      "Plain BFS",
+      "Depth-first search",
+      "Dijkstra",
+      "Kruskal"
+    ],
+    "answer": 2,
+    "why": "Dijkstra expands the closest unsettled vertex using nonnegative costs."
+  },
+  {
+    "id": 20,
+    "company": "Amazon",
+    "topic": "Quant",
+    "q": "A queue gets 150 orders per minute and processes 120. Starting empty, how many wait after 8 minutes at constant rates?",
+    "options": [
+      "240",
+      "120",
+      "960",
+      "270"
+    ],
+    "answer": 0,
+    "why": "The backlog grows by 30 each minute."
+  },
+  {
+    "id": 21,
+    "company": "Amazon",
+    "topic": "Design",
+    "q": "A worker repeatedly fails on one malformed message. Where should it go after bounded retries for later inspection?",
+    "options": [
+      "Dead-letter queue",
+      "Front of the same queue forever",
+      "Application cache",
+      "Load balancer"
+    ],
+    "answer": 0,
+    "why": "A separate queue preserves failed messages without blocking healthy work."
+  },
+  {
+    "id": 22,
+    "company": "Amazon",
+    "topic": "Networks",
+    "q": "A product image is cached at a nearby edge location. What most directly reduces download latency on a hit?",
+    "options": [
+      "A larger database index",
+      "Extra DNS lookups",
+      "Shorter network path to the copy",
+      "Longer origin queues"
+    ],
+    "answer": 2,
+    "why": "The edge serves bytes without a round trip to the distant origin."
+  },
+  {
+    "id": 23,
+    "company": "Amazon",
+    "topic": "DSA",
+    "q": "Which pair supports average constant-time lookup and recency updates for an LRU cache?",
+    "options": [
+      "Sorted array and stack",
+      "Two queues alone",
+      "Binary search tree alone",
+      "Hash map and doubly linked list"
+    ],
+    "answer": 3,
+    "why": "The map locates a node and links allow constant-time removal and reinsertion."
+  },
+  {
+    "id": 24,
+    "company": "Microsoft",
+    "topic": "OOP",
+    "q": "Two unrelated document types must expose print() without sharing implementation. Which Java construct best expresses the contract?",
+    "options": [
+      "Private field",
+      "Interface",
+      "Static initializer",
+      "Final concrete class"
+    ],
+    "answer": 1,
+    "why": "Each class can implement the same interface independently."
+  },
+  {
+    "id": 25,
+    "company": "Microsoft",
+    "topic": "OS",
+    "q": "Two editor threads append to the same buffer. What makes a multi-step append mutually exclusive?",
+    "options": [
+      "Give each thread a different lock",
+      "Increase thread priority",
+      "Use the same mutex around both append operations",
+      "Insert a sleep"
+    ],
+    "answer": 2,
+    "why": "A shared mutex admits only one writer to the critical section at a time."
+  },
+  {
+    "id": 26,
+    "company": "Microsoft",
+    "topic": "DSA",
+    "q": "A file explorer must visit all children before deleting their parent. Which traversal fits?",
+    "options": [
+      "Postorder",
+      "Preorder",
+      "Level order",
+      "Random order"
+    ],
+    "answer": 0,
+    "why": "Postorder visits the parent after its subtrees."
+  },
+  {
+    "id": 27,
+    "company": "Microsoft",
+    "topic": "Design",
+    "q": "A sync client edits an outdated file. Which approach detects the conflict at save time?",
+    "options": [
+      "Always overwrite",
+      "Compress the file",
+      "Check the stored version against the version read",
+      "Use a longer file name"
+    ],
+    "answer": 2,
+    "why": "A conditional write fails if another edit has advanced the version."
+  },
+  {
+    "id": 28,
+    "company": "Microsoft",
+    "topic": "Networks",
+    "q": "Which HTTP response indicates a successful update with no response body?",
+    "options": [
+      "301",
+      "404",
+      "503",
+      "204"
+    ],
+    "answer": 3,
+    "why": "204 means No Content."
+  },
+  {
+    "id": 29,
+    "company": "Microsoft",
+    "topic": "OOP",
+    "q": "A document owns paragraphs that cease to exist with it. Which UML relationship best models that lifetime?",
+    "options": [
+      "Composition",
+      "Inheritance",
+      "Dependency only",
+      "Shared aggregation"
+    ],
+    "answer": 0,
+    "why": "Composition binds the lifetime of the parts to their owner."
+  },
+  {
+    "id": 30,
+    "company": "Microsoft",
+    "topic": "DBMS",
+    "q": "An employee table must include staff with no assigned project in a joined report. Which join keeps all employees on the left?",
+    "options": [
+      "INNER JOIN",
+      "CROSS JOIN",
+      "RIGHT JOIN only",
+      "LEFT JOIN"
+    ],
+    "answer": 3,
+    "why": "An unmatched left row survives with null project columns."
+  },
+  {
+    "id": 31,
+    "company": "Microsoft",
+    "topic": "DSA",
+    "q": "An undo stack receives type, paste, delete, then two undo operations. What action remains on top?",
+    "options": [
+      "paste",
+      "delete",
+      "None",
+      "type"
+    ],
+    "answer": 3,
+    "why": "Undo pops delete and paste in reverse order."
+  },
+  {
+    "id": 32,
+    "company": "Google",
+    "topic": "DSA",
+    "q": "A prefix search must follow one edge per input character. Which structure supports that layout?",
+    "options": [
+      "Stack",
+      "Binary heap",
+      "Disjoint set",
+      "Trie"
+    ],
+    "answer": 3,
+    "why": "A trie stores a path for each prefix."
+  },
+  {
+    "id": 33,
+    "company": "Google",
+    "topic": "DSA",
+    "q": "A build system needs an order that respects every prerequisite in a directed acyclic graph. What should it compute?",
+    "options": [
+      "Topological order",
+      "Minimum spanning tree",
+      "Euler circuit",
+      "Median"
+    ],
+    "answer": 0,
+    "why": "Every dependency precedes its dependent in a topological order."
+  },
+  {
+    "id": 34,
+    "company": "Google",
+    "topic": "Quant",
+    "q": "A search index handles 2,400 requests per second across 16 equal shards, one shard per request. What is the mean rate per shard?",
+    "options": [
+      "120",
+      "150",
+      "160",
+      "180"
+    ],
+    "answer": 1,
+    "why": "Divide 2400 by 16."
+  },
+  {
+    "id": 35,
+    "company": "Google",
+    "topic": "OS",
+    "q": "A process uses 4 KiB pages. How many pages cover a page-aligned 17 KiB buffer?",
+    "options": [
+      "4",
+      "17",
+      "5",
+      "6"
+    ],
+    "answer": 2,
+    "why": "Four pages cover 16 KiB and the remaining KiB needs another."
+  },
+  {
+    "id": 36,
+    "company": "Google",
+    "topic": "Networks",
+    "q": "A browser needs an IPv6 address for a domain. Which DNS record type contains it?",
+    "options": [
+      "AAAA",
+      "A",
+      "MX",
+      "TXT"
+    ],
+    "answer": 0,
+    "why": "AAAA contains an IPv6 address. A carries IPv4."
+  },
+  {
+    "id": 37,
+    "company": "Google",
+    "topic": "Design",
+    "q": "A service has a 95% cache hit rate over 20,000 lookups. How many misses occur?",
+    "options": [
+      "1000",
+      "950",
+      "1900",
+      "500"
+    ],
+    "answer": 0,
+    "why": "Five percent of 20000 is 1000."
+  },
+  {
+    "id": 38,
+    "company": "Google",
+    "topic": "DSA",
+    "q": "A sorted sequence has many equal values. Which search boundary identifies the first value at least k?",
+    "options": [
+      "Upper bound of k",
+      "Lower bound of k",
+      "Last occurrence of k",
+      "Maximum element"
+    ],
+    "answer": 1,
+    "why": "Lower bound skips exactly those values strictly below k."
+  },
+  {
+    "id": 39,
+    "company": "Google",
+    "topic": "DBMS",
+    "q": "You need each team's top score and all tied candidates. Which window expression assigns every top scorer rank 1 within a team?",
+    "options": [
+      "RANK() OVER (PARTITION BY team ORDER BY score DESC)",
+      "ROW_NUMBER() OVER (ORDER BY score)",
+      "COUNT(*) OVER ()",
+      "RANK() OVER (ORDER BY team)"
+    ],
+    "answer": 0,
+    "why": "Partitioning separates teams and RANK preserves ties."
+  },
+  {
+    "id": 40,
+    "company": "Accenture",
+    "topic": "Quant",
+    "q": "A project uses 45 of 60 planned hours. What fraction remains?",
+    "options": [
+      "1/4",
+      "1/3",
+      "3/4",
+      "1/5"
+    ],
+    "answer": 0,
+    "why": "15 of the original 60 hours remain."
+  },
+  {
+    "id": 41,
+    "company": "Accenture",
+    "topic": "Verbal",
+    "q": "Choose the sentence with correct parallel structure.",
+    "options": [
+      "We design, test and deploy.",
+      "We design, testing and deploy.",
+      "We designing, test and deploy.",
+      "We design, to test and deploying."
+    ],
+    "answer": 0,
+    "why": "All three verbs share the same grammatical form."
+  },
+  {
+    "id": 42,
+    "company": "Accenture",
+    "topic": "OS",
+    "q": "Three jobs arrive together with CPU bursts of 4, 3 and 2 ms in that FIFO order. When does the third job start without overhead?",
+    "options": [
+      "9 ms",
+      "7 ms",
+      "4 ms",
+      "5 ms"
+    ],
+    "answer": 1,
+    "why": "The first two jobs consume 4 plus 3 ms."
+  },
+  {
+    "id": 43,
+    "company": "Accenture",
+    "topic": "DBMS",
+    "q": "A payroll transfer debits one account but its credit fails. Which transaction property requires both changes or neither?",
+    "options": [
+      "Isolation",
+      "Durability",
+      "Atomicity",
+      "Availability"
+    ],
+    "answer": 2,
+    "why": "Atomicity rolls back an incomplete transaction as a unit."
+  },
+  {
+    "id": 44,
+    "company": "Accenture",
+    "topic": "Networks",
+    "q": "A switch learns which port reaches a sender by reading which field of an incoming Ethernet frame?",
+    "options": [
+      "Destination IP",
+      "Source MAC",
+      "TCP port",
+      "DNS name"
+    ],
+    "answer": 1,
+    "why": "A learning switch associates the source hardware address with the incoming port."
+  },
+  {
+    "id": 45,
+    "company": "Accenture",
+    "topic": "OOP",
+    "q": "A class keeps its balance private and exposes a validated deposit method. Which principle protects its state?",
+    "options": [
+      "Recursion",
+      "Multiple inheritance",
+      "Encapsulation",
+      "Method overloading"
+    ],
+    "answer": 2,
+    "why": "Encapsulation controls access through a public interface."
+  },
+  {
+    "id": 46,
+    "company": "Accenture",
+    "topic": "Logic",
+    "q": "A test passes only if both checks pass. Check A passed and the test failed. If the test result is exactly A AND B, what happened to B?",
+    "options": [
+      "Passed",
+      "Failed",
+      "Either outcome",
+      "Both outcomes"
+    ],
+    "answer": 1,
+    "why": "With A true, the conjunction has the same value as B."
+  },
+  {
+    "id": 47,
+    "company": "Accenture",
+    "topic": "OS",
+    "q": "A CPU repeatedly switches between processes. What must be saved to resume the exact next instruction?",
+    "options": [
+      "File name",
+      "Screen resolution",
+      "Disk capacity",
+      "Program counter"
+    ],
+    "answer": 3,
+    "why": "The program counter records where execution resumes."
+  }
+]

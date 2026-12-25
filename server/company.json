@@ -1,0 +1,812 @@
+[
+  {
+    "company": "Amazon",
+    "level": "easy",
+    "title": "Warehouse overflow",
+    "tag": "Arrays",
+    "statement": "A warehouse can dispatch k parcels per day. Each day's excess is outsourced immediately. Print the total number outsourced.\n\nInput\nThe first line contains n and k. The second line contains n space-separated positive integers.\n\nOutput\nPrint one integer.",
+    "constraints": "1 <= n <= 100000, 1 <= k <= 10000, 1 <= each value <= 10000. Use 64-bit totals.",
+    "hints": [
+      "Sum only the positive differences between each load and k."
+    ],
+    "tests": [
+      {
+        "input": "5 1\n8 6 4 3 1\n",
+        "output": "17"
+      },
+      {
+        "input": "1 1\n1\n",
+        "output": "0"
+      },
+      {
+        "input": "4 9\n9 9 9 9\n",
+        "output": "0"
+      },
+      {
+        "input": "5 6\n5 1 5 1 5\n",
+        "output": "0"
+      },
+      {
+        "input": "6 7\n1 2 3 4 5 6\n",
+        "output": "0"
+      },
+      {
+        "input": "6 6\n2 4 1 3 2 5\n",
+        "output": "0"
+      },
+      {
+        "input": "8 10\n3 7 2 3 7 1 8 3\n",
+        "output": "0"
+      },
+      {
+        "input": "20 12\n2 1 1 2 1 4 3 1 6 2 8 7 1 9 6 3 5 6 3 9\n",
+        "output": "0"
+      }
+    ]
+  },
+  {
+    "company": "Amazon",
+    "level": "medium",
+    "title": "Cart pair offers",
+    "tag": "Hashing",
+    "statement": "Print the number of unordered pairs of distinct cart positions whose prices sum to k. Equal prices at different positions count separately.\n\nInput\nThe first line contains n and k. The second line contains n space-separated positive integers.\n\nOutput\nPrint one integer.",
+    "constraints": "1 <= n <= 100000, 1 <= k <= 10000, 1 <= each value <= 10000. Use 64-bit totals.",
+    "hints": [
+      "While scanning, count how many earlier prices equal k minus the current price."
+    ],
+    "tests": [
+      {
+        "input": "6 6\n2 4 1 3 2 5\n",
+        "output": "3"
+      },
+      {
+        "input": "1 1\n1\n",
+        "output": "0"
+      },
+      {
+        "input": "4 9\n9 9 9 9\n",
+        "output": "0"
+      },
+      {
+        "input": "5 6\n5 1 5 1 5\n",
+        "output": "6"
+      },
+      {
+        "input": "6 7\n1 2 3 4 5 6\n",
+        "output": "3"
+      },
+      {
+        "input": "5 1\n8 6 4 3 1\n",
+        "output": "0"
+      },
+      {
+        "input": "8 10\n3 7 2 3 7 1 8 3\n",
+        "output": "7"
+      },
+      {
+        "input": "20 12\n2 1 1 2 1 4 3 1 6 2 8 7 1 9 6 3 5 6 3 9\n",
+        "output": "11"
+      }
+    ]
+  },
+  {
+    "company": "Amazon",
+    "level": "hard",
+    "title": "Fleet partition",
+    "tag": "Binary search",
+    "statement": "Deliver the packages in order using at most k trucks. Each truck takes one contiguous group. Print the smallest possible maximum load of any truck.\n\nInput\nThe first line contains n and k. The second line contains n space-separated positive integers.\n\nOutput\nPrint one integer.",
+    "constraints": "1 <= n <= 100000, 1 <= k <= n, 1 <= each value <= 10000. Use 64-bit totals.",
+    "hints": [
+      "Binary search capacity between the largest package and the total weight. Greedily fill each truck to check feasibility."
+    ],
+    "tests": [
+      {
+        "input": "6 2\n2 4 1 3 2 5\n",
+        "output": "10"
+      },
+      {
+        "input": "1 1\n1\n",
+        "output": "1"
+      },
+      {
+        "input": "4 2\n9 9 9 9\n",
+        "output": "18"
+      },
+      {
+        "input": "5 3\n5 1 5 1 5\n",
+        "output": "6"
+      },
+      {
+        "input": "6 1\n1 2 3 4 5 6\n",
+        "output": "21"
+      },
+      {
+        "input": "5 5\n8 6 4 3 1\n",
+        "output": "8"
+      },
+      {
+        "input": "8 3\n3 7 2 3 7 1 8 3\n",
+        "output": "12"
+      },
+      {
+        "input": "20 6\n2 1 1 2 1 4 3 1 6 2 8 7 1 9 6 3 5 6 3 9\n",
+        "output": "16"
+      }
+    ]
+  },
+  {
+    "company": "Google",
+    "level": "easy",
+    "title": "Latency recovery",
+    "tag": "Arrays",
+    "statement": "A latency at most k milliseconds is healthy. Print the length of the longest consecutive healthy run, or 0 if none.\n\nInput\nThe first line contains n and k. The second line contains n space-separated positive integers.\n\nOutput\nPrint one integer.",
+    "constraints": "1 <= n <= 100000, 1 <= k <= 10000, 1 <= each value <= 10000. Use 64-bit totals.",
+    "hints": [
+      "Reset the running length on every value greater than k."
+    ],
+    "tests": [
+      {
+        "input": "5 1\n8 6 4 3 1\n",
+        "output": "1"
+      },
+      {
+        "input": "1 1\n1\n",
+        "output": "1"
+      },
+      {
+        "input": "4 9\n9 9 9 9\n",
+        "output": "4"
+      },
+      {
+        "input": "5 6\n5 1 5 1 5\n",
+        "output": "5"
+      },
+      {
+        "input": "6 7\n1 2 3 4 5 6\n",
+        "output": "6"
+      },
+      {
+        "input": "6 6\n2 4 1 3 2 5\n",
+        "output": "6"
+      },
+      {
+        "input": "8 10\n3 7 2 3 7 1 8 3\n",
+        "output": "8"
+      },
+      {
+        "input": "20 12\n2 1 1 2 1 4 3 1 6 2 8 7 1 9 6 3 5 6 3 9\n",
+        "output": "20"
+      }
+    ]
+  },
+  {
+    "company": "Google",
+    "level": "medium",
+    "title": "Search diversity",
+    "tag": "Sliding window",
+    "statement": "Each value is a query category. Print the longest contiguous run with at most k distinct categories.\n\nInput\nThe first line contains n and k. The second line contains n space-separated positive integers.\n\nOutput\nPrint one integer.",
+    "constraints": "1 <= n <= 100000, 1 <= k <= 10000, 1 <= each value <= 10000. Use 64-bit totals.",
+    "hints": [
+      "Maintain category counts and move the left boundary until there are at most k categories."
+    ],
+    "tests": [
+      {
+        "input": "1 1\n1\n",
+        "output": "1"
+      },
+      {
+        "input": "6 6\n2 4 1 3 2 5\n",
+        "output": "6"
+      },
+      {
+        "input": "4 9\n9 9 9 9\n",
+        "output": "4"
+      },
+      {
+        "input": "5 6\n5 1 5 1 5\n",
+        "output": "5"
+      },
+      {
+        "input": "6 7\n1 2 3 4 5 6\n",
+        "output": "6"
+      },
+      {
+        "input": "5 1\n8 6 4 3 1\n",
+        "output": "1"
+      },
+      {
+        "input": "8 10\n3 7 2 3 7 1 8 3\n",
+        "output": "8"
+      },
+      {
+        "input": "20 12\n2 1 1 2 1 4 3 1 6 2 8 7 1 9 6 3 5 6 3 9\n",
+        "output": "20"
+      }
+    ]
+  },
+  {
+    "company": "Google",
+    "level": "hard",
+    "title": "Index merge cost",
+    "tag": "Interval DP",
+    "statement": "Each value is the size of an index shard. Merge adjacent shards until one remains. A merge costs the sum of the two sizes and creates a shard of that size. Print the minimum total cost.\n\nInput\nThe first line contains n. The second line contains n space-separated positive integers.\n\nOutput\nPrint one integer.",
+    "constraints": "1 <= n <= 150, 1 <= each value <= 10000. Use 64-bit totals.",
+    "hints": [
+      "Try every final split of each interval. Add the interval sum to the optimal costs on both sides."
+    ],
+    "tests": [
+      {
+        "input": "6\n2 4 1 3 2 5\n",
+        "output": "44"
+      },
+      {
+        "input": "1\n1\n",
+        "output": "0"
+      },
+      {
+        "input": "4\n9 9 9 9\n",
+        "output": "72"
+      },
+      {
+        "input": "5\n5 1 5 1 5\n",
+        "output": "40"
+      },
+      {
+        "input": "6\n1 2 3 4 5 6\n",
+        "output": "51"
+      },
+      {
+        "input": "5\n8 6 4 3 1\n",
+        "output": "48"
+      },
+      {
+        "input": "8\n3 7 2 3 7 1 8 3\n",
+        "output": "102"
+      },
+      {
+        "input": "20\n2 1 1 2 1 4 3 1 6 2 8 7 1 9 6 3 5 6 3 9\n",
+        "output": "330"
+      }
+    ]
+  },
+  {
+    "company": "Microsoft",
+    "level": "easy",
+    "title": "Build regressions",
+    "tag": "Arrays",
+    "statement": "A regression occurs when a build takes at least k seconds longer than its immediate predecessor. Print the number of regressions.\n\nInput\nThe first line contains n and k. The second line contains n space-separated positive integers.\n\nOutput\nPrint one integer.",
+    "constraints": "1 <= n <= 100000, 1 <= k <= 10000, 1 <= each value <= 10000. Use 64-bit totals.",
+    "hints": [
+      "Compare consecutive values starting from the second build."
+    ],
+    "tests": [
+      {
+        "input": "5 1\n8 6 4 3 1\n",
+        "output": "0"
+      },
+      {
+        "input": "1 1\n1\n",
+        "output": "0"
+      },
+      {
+        "input": "4 9\n9 9 9 9\n",
+        "output": "0"
+      },
+      {
+        "input": "5 6\n5 1 5 1 5\n",
+        "output": "0"
+      },
+      {
+        "input": "6 7\n1 2 3 4 5 6\n",
+        "output": "0"
+      },
+      {
+        "input": "6 6\n2 4 1 3 2 5\n",
+        "output": "0"
+      },
+      {
+        "input": "8 10\n3 7 2 3 7 1 8 3\n",
+        "output": "0"
+      },
+      {
+        "input": "20 12\n2 1 1 2 1 4 3 1 6 2 8 7 1 9 6 3 5 6 3 9\n",
+        "output": "0"
+      }
+    ]
+  },
+  {
+    "company": "Microsoft",
+    "level": "medium",
+    "title": "Editor checkpoints",
+    "tag": "Dynamic programming",
+    "statement": "A checkpoint at position i earns the given value. No two chosen positions may be adjacent. Print the largest total reward possible.\n\nInput\nThe first line contains n. The second line contains n space-separated positive integers.\n\nOutput\nPrint one integer.",
+    "constraints": "1 <= n <= 100000, 1 <= each value <= 10000. Use 64-bit totals.",
+    "hints": [
+      "For each prefix, choose between skipping the last element and adding it to the best reward two positions earlier."
+    ],
+    "tests": [
+      {
+        "input": "6\n2 4 1 3 2 5\n",
+        "output": "12"
+      },
+      {
+        "input": "1\n1\n",
+        "output": "1"
+      },
+      {
+        "input": "4\n9 9 9 9\n",
+        "output": "18"
+      },
+      {
+        "input": "5\n5 1 5 1 5\n",
+        "output": "15"
+      },
+      {
+        "input": "6\n1 2 3 4 5 6\n",
+        "output": "12"
+      },
+      {
+        "input": "5\n8 6 4 3 1\n",
+        "output": "13"
+      },
+      {
+        "input": "8\n3 7 2 3 7 1 8 3\n",
+        "output": "22"
+      },
+      {
+        "input": "20\n2 1 1 2 1 4 3 1 6 2 8 7 1 9 6 3 5 6 3 9\n",
+        "output": "49"
+      }
+    ]
+  },
+  {
+    "company": "Microsoft",
+    "level": "hard",
+    "title": "Telemetry quantile",
+    "tag": "Binary search",
+    "statement": "List the sums of every nonempty contiguous interval, keeping duplicates. Print the k-th smallest sum using one-based indexing.\n\nInput\nThe first line contains n and k. The second line contains n space-separated positive integers.\n\nOutput\nPrint one integer.",
+    "constraints": "1 <= n <= 100000, 1 <= k <= n*(n+1)/2, 1 <= each value <= 10000. Use 64-bit totals.",
+    "hints": [
+      "Binary search a sum threshold. Since values are positive, a sliding window counts intervals at or below it."
+    ],
+    "tests": [
+      {
+        "input": "6 6\n2 4 1 3 2 5\n",
+        "output": "4"
+      },
+      {
+        "input": "1 1\n1\n",
+        "output": "1"
+      },
+      {
+        "input": "4 9\n9 9 9 9\n",
+        "output": "27"
+      },
+      {
+        "input": "5 6\n5 1 5 1 5\n",
+        "output": "6"
+      },
+      {
+        "input": "6 7\n1 2 3 4 5 6\n",
+        "output": "5"
+      },
+      {
+        "input": "5 1\n8 6 4 3 1\n",
+        "output": "1"
+      },
+      {
+        "input": "8 10\n3 7 2 3 7 1 8 3\n",
+        "output": "8"
+      },
+      {
+        "input": "20 12\n2 1 1 2 1 4 3 1 6 2 8 7 1 9 6 3 5 6 3 9\n",
+        "output": "3"
+      }
+    ]
+  },
+  {
+    "company": "TCS",
+    "level": "easy",
+    "title": "Training certificates",
+    "tag": "Counting",
+    "statement": "Each value is the number of completed modules for one trainee. Print the number who completed at least k modules.\n\nInput\nThe first line contains n and k. The second line contains n space-separated positive integers.\n\nOutput\nPrint one integer.",
+    "constraints": "1 <= n <= 100000, 1 <= k <= 10000, 1 <= each value <= 10000. Use 64-bit totals.",
+    "hints": [
+      "Count values greater than or equal to k."
+    ],
+    "tests": [
+      {
+        "input": "5 1\n8 6 4 3 1\n",
+        "output": "5"
+      },
+      {
+        "input": "1 1\n1\n",
+        "output": "1"
+      },
+      {
+        "input": "4 9\n9 9 9 9\n",
+        "output": "4"
+      },
+      {
+        "input": "5 6\n5 1 5 1 5\n",
+        "output": "0"
+      },
+      {
+        "input": "6 7\n1 2 3 4 5 6\n",
+        "output": "0"
+      },
+      {
+        "input": "6 6\n2 4 1 3 2 5\n",
+        "output": "0"
+      },
+      {
+        "input": "8 10\n3 7 2 3 7 1 8 3\n",
+        "output": "0"
+      },
+      {
+        "input": "20 12\n2 1 1 2 1 4 3 1 6 2 8 7 1 9 6 3 5 6 3 9\n",
+        "output": "0"
+      }
+    ]
+  },
+  {
+    "company": "TCS",
+    "level": "medium",
+    "title": "Shuttle batches",
+    "tag": "Greedy",
+    "statement": "Each passenger has the given weight. A shuttle carries at most two people and total weight at most k. Print the minimum trips needed, or -1 if anyone cannot travel.\n\nInput\nThe first line contains n and k. The second line contains n space-separated positive integers.\n\nOutput\nPrint one integer.",
+    "constraints": "1 <= n <= 100000, 1 <= k <= 10000, 1 <= each value <= 10000. Use 64-bit totals.",
+    "hints": [
+      "Sort weights. Pair the heaviest remaining passenger with the lightest when possible."
+    ],
+    "tests": [
+      {
+        "input": "8 10\n3 7 2 3 7 1 8 3\n",
+        "output": "4"
+      },
+      {
+        "input": "1 1\n1\n",
+        "output": "1"
+      },
+      {
+        "input": "4 9\n9 9 9 9\n",
+        "output": "4"
+      },
+      {
+        "input": "5 6\n5 1 5 1 5\n",
+        "output": "3"
+      },
+      {
+        "input": "6 7\n1 2 3 4 5 6\n",
+        "output": "3"
+      },
+      {
+        "input": "5 1\n8 6 4 3 1\n",
+        "output": "-1"
+      },
+      {
+        "input": "6 6\n2 4 1 3 2 5\n",
+        "output": "3"
+      },
+      {
+        "input": "20 12\n2 1 1 2 1 4 3 1 6 2 8 7 1 9 6 3 5 6 3 9\n",
+        "output": "10"
+      }
+    ]
+  },
+  {
+    "company": "TCS",
+    "level": "hard",
+    "title": "Exam hall teams",
+    "tag": "Dynamic programming",
+    "statement": "Students stand in a fixed line with the given skill scores. Divide the line into exactly k nonempty contiguous teams. A team earns its maximum score minus its minimum. Print the largest possible total.\n\nInput\nThe first line contains n and k. The second line contains n space-separated positive integers.\n\nOutput\nPrint one integer.",
+    "constraints": "1 <= n <= 150, 1 <= k <= n, 1 <= each value <= 10000. Use 64-bit totals.",
+    "hints": [
+      "Track the best prefix score for each team count. Extend the final team backwards while maintaining its extremes."
+    ],
+    "tests": [
+      {
+        "input": "6 2\n2 4 1 3 2 5\n",
+        "output": "6"
+      },
+      {
+        "input": "1 1\n1\n",
+        "output": "0"
+      },
+      {
+        "input": "4 2\n9 9 9 9\n",
+        "output": "0"
+      },
+      {
+        "input": "5 3\n5 1 5 1 5\n",
+        "output": "8"
+      },
+      {
+        "input": "6 1\n1 2 3 4 5 6\n",
+        "output": "5"
+      },
+      {
+        "input": "5 5\n8 6 4 3 1\n",
+        "output": "0"
+      },
+      {
+        "input": "8 3\n3 7 2 3 7 1 8 3\n",
+        "output": "16"
+      },
+      {
+        "input": "20 6\n2 1 1 2 1 4 3 1 6 2 8 7 1 9 6 3 5 6 3 9\n",
+        "output": "32"
+      }
+    ]
+  },
+  {
+    "company": "Infosys",
+    "level": "easy",
+    "title": "Shift handoff",
+    "tag": "Arrays",
+    "statement": "Rotate the shift identifiers to the right by k positions, wrapping around. Print the resulting identifiers separated by spaces.\n\nInput\nThe first line contains n and k. The second line contains n space-separated positive integers.\n\nOutput\nPrint the rotated sequence.",
+    "constraints": "1 <= n <= 100000, 1 <= k <= 10000, 1 <= each value <= 10000. Use 64-bit totals.",
+    "hints": [
+      "Reduce k modulo the array length before moving the suffix to the front."
+    ],
+    "tests": [
+      {
+        "input": "5 1\n8 6 4 3 1\n",
+        "output": "1 8 6 4 3"
+      },
+      {
+        "input": "1 1\n1\n",
+        "output": "1"
+      },
+      {
+        "input": "4 9\n9 9 9 9\n",
+        "output": "9 9 9 9"
+      },
+      {
+        "input": "5 6\n5 1 5 1 5\n",
+        "output": "5 5 1 5 1"
+      },
+      {
+        "input": "6 7\n1 2 3 4 5 6\n",
+        "output": "6 1 2 3 4 5"
+      },
+      {
+        "input": "6 6\n2 4 1 3 2 5\n",
+        "output": "2 4 1 3 2 5"
+      },
+      {
+        "input": "8 10\n3 7 2 3 7 1 8 3\n",
+        "output": "8 3 3 7 2 3 7 1"
+      },
+      {
+        "input": "20 12\n2 1 1 2 1 4 3 1 6 2 8 7 1 9 6 3 5 6 3 9\n",
+        "output": "6 2 8 7 1 9 6 3 5 6 3 9 2 1 1 2 1 4 3 1"
+      }
+    ]
+  },
+  {
+    "company": "Infosys",
+    "level": "medium",
+    "title": "Audit windows",
+    "tag": "Prefix sums",
+    "statement": "Print how many nonempty contiguous groups of transactions have a sum divisible by k.\n\nInput\nThe first line contains n and k. The second line contains n space-separated positive integers.\n\nOutput\nPrint one integer.",
+    "constraints": "1 <= n <= 100000, 1 <= k <= 10000, 1 <= each value <= 10000. Use 64-bit totals.",
+    "hints": [
+      "Count equal prefix remainders. Include the empty prefix."
+    ],
+    "tests": [
+      {
+        "input": "6 6\n2 4 1 3 2 5\n",
+        "output": "3"
+      },
+      {
+        "input": "1 1\n1\n",
+        "output": "1"
+      },
+      {
+        "input": "4 9\n9 9 9 9\n",
+        "output": "10"
+      },
+      {
+        "input": "5 6\n5 1 5 1 5\n",
+        "output": "6"
+      },
+      {
+        "input": "6 7\n1 2 3 4 5 6\n",
+        "output": "3"
+      },
+      {
+        "input": "5 1\n8 6 4 3 1\n",
+        "output": "15"
+      },
+      {
+        "input": "8 10\n3 7 2 3 7 1 8 3\n",
+        "output": "3"
+      },
+      {
+        "input": "20 12\n2 1 1 2 1 4 3 1 6 2 8 7 1 9 6 3 5 6 3 9\n",
+        "output": "17"
+      }
+    ]
+  },
+  {
+    "company": "Infosys",
+    "level": "hard",
+    "title": "Server migration",
+    "tag": "Dynamic programming",
+    "statement": "Each value is the load of a server. Migrate all servers in order in exactly k nonempty contiguous batches. Each batch costs its largest load. Print the minimum total cost.\n\nInput\nThe first line contains n and k. The second line contains n space-separated positive integers.\n\nOutput\nPrint one integer.",
+    "constraints": "1 <= n <= 150, 1 <= k <= n, 1 <= each value <= 10000. Use 64-bit totals.",
+    "hints": [
+      "For every prefix and batch count try each possible start of the last batch while updating its maximum."
+    ],
+    "tests": [
+      {
+        "input": "6 2\n2 4 1 3 2 5\n",
+        "output": "7"
+      },
+      {
+        "input": "1 1\n1\n",
+        "output": "1"
+      },
+      {
+        "input": "4 2\n9 9 9 9\n",
+        "output": "18"
+      },
+      {
+        "input": "5 3\n5 1 5 1 5\n",
+        "output": "11"
+      },
+      {
+        "input": "6 1\n1 2 3 4 5 6\n",
+        "output": "6"
+      },
+      {
+        "input": "5 5\n8 6 4 3 1\n",
+        "output": "22"
+      },
+      {
+        "input": "8 3\n3 7 2 3 7 1 8 3\n",
+        "output": "14"
+      },
+      {
+        "input": "20 6\n2 1 1 2 1 4 3 1 6 2 8 7 1 9 6 3 5 6 3 9\n",
+        "output": "16"
+      }
+    ]
+  },
+  {
+    "company": "Accenture",
+    "level": "easy",
+    "title": "Invoice rounding",
+    "tag": "Arithmetic",
+    "statement": "Round each invoice up to the nearest multiple of k, keeping exact multiples unchanged. Print the sum of the increases.\n\nInput\nThe first line contains n and k. The second line contains n space-separated positive integers.\n\nOutput\nPrint one integer.",
+    "constraints": "1 <= n <= 100000, 1 <= k <= 10000, 1 <= each value <= 10000. Use 64-bit totals.",
+    "hints": [
+      "An exact multiple needs no increase. Otherwise subtract the remainder from k."
+    ],
+    "tests": [
+      {
+        "input": "6 6\n2 4 1 3 2 5\n",
+        "output": "19"
+      },
+      {
+        "input": "1 1\n1\n",
+        "output": "0"
+      },
+      {
+        "input": "4 9\n9 9 9 9\n",
+        "output": "0"
+      },
+      {
+        "input": "5 6\n5 1 5 1 5\n",
+        "output": "13"
+      },
+      {
+        "input": "6 7\n1 2 3 4 5 6\n",
+        "output": "21"
+      },
+      {
+        "input": "5 1\n8 6 4 3 1\n",
+        "output": "0"
+      },
+      {
+        "input": "8 10\n3 7 2 3 7 1 8 3\n",
+        "output": "46"
+      },
+      {
+        "input": "20 12\n2 1 1 2 1 4 3 1 6 2 8 7 1 9 6 3 5 6 3 9\n",
+        "output": "160"
+      }
+    ]
+  },
+  {
+    "company": "Accenture",
+    "level": "medium",
+    "title": "Project milestones",
+    "tag": "Binary search",
+    "statement": "Print the length of the longest strictly increasing subsequence of milestone scores. You may skip scores but cannot reorder them.\n\nInput\nThe first line contains n. The second line contains n space-separated positive integers.\n\nOutput\nPrint one integer.",
+    "constraints": "1 <= n <= 100000, 1 <= each value <= 10000. Use 64-bit totals.",
+    "hints": [
+      "Keep the smallest possible tail for each length. Replace the first tail at least as large as the current score."
+    ],
+    "tests": [
+      {
+        "input": "6\n2 4 1 3 2 5\n",
+        "output": "3"
+      },
+      {
+        "input": "1\n1\n",
+        "output": "1"
+      },
+      {
+        "input": "4\n9 9 9 9\n",
+        "output": "1"
+      },
+      {
+        "input": "5\n5 1 5 1 5\n",
+        "output": "2"
+      },
+      {
+        "input": "6\n1 2 3 4 5 6\n",
+        "output": "6"
+      },
+      {
+        "input": "5\n8 6 4 3 1\n",
+        "output": "1"
+      },
+      {
+        "input": "8\n3 7 2 3 7 1 8 3\n",
+        "output": "4"
+      },
+      {
+        "input": "20\n2 1 1 2 1 4 3 1 6 2 8 7 1 9 6 3 5 6 3 9\n",
+        "output": "6"
+      }
+    ]
+  },
+  {
+    "company": "Accenture",
+    "level": "hard",
+    "title": "Campaign reach",
+    "tag": "Dynamic programming",
+    "statement": "Choose exactly k nonempty disjoint contiguous campaigns in the given sequence, leaving at least one unused day between consecutive campaigns. Print the maximum total of the selected daily values.\n\nInput\nThe first line contains n and k. The second line contains n space-separated positive integers.\n\nOutput\nPrint one integer.",
+    "constraints": "1 <= n <= 150, 1 <= k <= ceil(n/2), 1 <= each value <= 10000. Use 64-bit totals.",
+    "hints": [
+      "Track the best total ending at each day and the best total anywhere in each prefix. A new campaign must skip the previous day."
+    ],
+    "tests": [
+      {
+        "input": "6 2\n2 4 1 3 2 5\n",
+        "output": "16"
+      },
+      {
+        "input": "1 1\n1\n",
+        "output": "1"
+      },
+      {
+        "input": "4 2\n9 9 9 9\n",
+        "output": "27"
+      },
+      {
+        "input": "5 3\n5 1 5 1 5\n",
+        "output": "15"
+      },
+      {
+        "input": "6 1\n1 2 3 4 5 6\n",
+        "output": "21"
+      },
+      {
+        "input": "5 3\n8 6 4 3 1\n",
+        "output": "13"
+      },
+      {
+        "input": "8 3\n3 7 2 3 7 1 8 3\n",
+        "output": "31"
+      },
+      {
+        "input": "20 6\n2 1 1 2 1 4 3 1 6 2 8 7 1 9 6 3 5 6 3 9\n",
+        "output": "74"
+      }
+    ]
+  }
+]

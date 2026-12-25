@@ -1,0 +1,11 @@
+{
+  "name": "codenger-hub",
+  "private": true,
+  "scripts": {
+    "build": "npm run build --prefix client",
+    "test": "node --test server/arena.test.js server/company.test.js",
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client",
+    "dev": "concurrently -n API,WEB -c cyan,magenta \"npm run dev --prefix server\" \"npm run dev --prefix client\""
+  },
+  "devDependencies": { "concurrently": "^9.0.1" }
+}

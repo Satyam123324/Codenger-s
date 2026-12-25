@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.data/
+.env*
+!.env.example
+*.log
+*.pem
+*.key
+.github/modernize/
+__pycache__/
+.vscode/

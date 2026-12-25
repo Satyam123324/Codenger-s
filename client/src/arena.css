@@ -1,0 +1,48 @@
+:root{--bg:#090e19;--panel:#111a29;--line:#273448;--cy:#69efbb;--mu:#a0aec3;--tx:#f0f5ff}
+body{background:var(--bg)}
+.nav{background:#0e1523;gap:14px;padding:14px 3%;flex-wrap:nowrap}
+.nav nav{flex-wrap:nowrap;overflow:auto;gap:17px;white-space:nowrap;font-size:14px;padding:6px 0}
+.auth{white-space:nowrap}
+.who{max-width:110px;text-overflow:ellipsis;overflow:hidden}
+.btn,.btn:hover{background:var(--cy);box-shadow:none}
+.panel{box-shadow:none}
+.title,.panel h2,.panel h3{font-family:inherit;letter-spacing:0}
+.banner{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#152441 37%,#104647);padding:36px 40px;border:1px solid #325268;border-radius:18px}
+.podium{position:absolute;right:3%;height:94%;top:4%;z-index:-1}
+.clock,.task strong,.ladder strong{color:var(--cy);font:600 14px monospace}
+.clock strong{margin-left:8px;font-size:18px}
+.banner h1{font-size:clamp(38px,6vw,64px);letter-spacing:-.055em;line-height:1.1;margin:16px 0 8px}
+.banner p{color:#c1cfe6;margin:0 0 24px;max-width:58%}
+.banner .ghost{border-color:#506782;margin-left:12px}
+.metrics,.boards{display:grid;gap:24px}
+.metrics{grid-template-columns:repeat(3,1fr);margin:22px 0 8px;color:var(--mu);font-size:14px}
+.metrics div,.task,.ladder{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.metrics b{display:block;color:var(--tx);font-size:24px}
+.boards{grid-template-columns:1.55fr 1fr}
+.boards h2{font-size:21px;display:flex;align-items:center;justify-content:space-between}
+.task,.ladder div{display:flex;align-items:center;gap:16px;overflow-wrap:anywhere}
+.task{text-decoration:none;font-weight:600;margin-bottom:10px}
+.task:hover{border-color:var(--cy)}
+.task b{padding:8px 14px;background:#21304a;color:#abcaff;border-radius:8px}
+.task strong,.ladder strong{margin-left:auto;white-space:nowrap}
+.boards small,.boards p{display:block;color:var(--mu);font-size:14px;font-weight:400}
+.task span{text-transform:capitalize}
+.ladder{max-height:300px;overflow:auto}
+.ladder div{padding:10px 0;border-bottom:1px solid var(--line)}
+.mine{color:var(--cy)}
+.solve>* , .boards>*{min-width:0}
+@media(max-width:1150px){.nav{flex-wrap:wrap}.nav nav{order:3;width:100%}}
+@media(max-width:760px){
+main{padding:20px 14px 50px}
+.boards{grid-template-columns:1fr;gap:0}
+.banner{padding:24px 16px}
+.banner p{max-width:100%}
+.podium{opacity:.15;right:-12%}
+.metrics,.task{gap:6px}
+.metrics div,.task{padding:12px 8px}
+.metrics b{font-size:17px}
+.who{display:none}
+.brand{font-size:16px}
+.nav .ghost,.nav .btn,.banner .ghost,.banner .btn{padding:8px 12px}
+.tabs{flex-wrap:wrap}
+}
