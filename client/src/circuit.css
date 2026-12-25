@@ -1,8 +1,9 @@
 :root{--bg:#100f18;--panel:#1b1927;--line:#353146;--cy:#ff9e62;--vi:#b298ff;--mu:#b1aabe;--tx:#fcf9ff;--am:#ffd36e}
 body{background:var(--bg)}
-main{max-width:1170px;padding-top:30px}
+:root{--gutter:clamp(12px,2.5vw,48px)}
+main{max-width:none;width:100%;padding:clamp(16px,2vw,32px) var(--gutter) 60px}
 .pit,.pit nav,.logo,.tools,.events a,.lap,.finish{display:flex;align-items:center}
-.pit{position:sticky;top:0;z-index:25;background:#12111bf5;backdrop-filter:blur(16px);padding:0 max(4%,calc(50% - 563px));border-bottom:1px solid var(--line);gap:24px;min-height:76px}
+.pit{position:sticky;top:0;z-index:25;background:#12111bf5;backdrop-filter:blur(16px);padding:0 var(--gutter);border-bottom:1px solid var(--line);gap:24px;min-height:76px}
 .logo{font-size:23px;letter-spacing:-1px;font-weight:700;text-decoration:none;margin-right:auto}
 .logo svg,.logo span,.pit .active,.pit nav a:hover,.more:hover{color:var(--cy)}
 .logo svg{margin-right:9px}
@@ -12,7 +13,7 @@ main{max-width:1170px;padding-top:30px}
 .pit nav a.active{border-color:var(--cy)}
 .more{padding:8px 0;background:none;border:0}
 .tools{position:relative}
-.fly{position:absolute;top:100%;right:0;display:grid;grid-template-columns:1fr 1fr;background:#211e30;border:1px solid #453d58;border-radius:14px;width:340px;padding:10px;box-shadow:0 18px 60px #080611bd}
+.fly{position:absolute;top:100%;right:0;display:grid;grid-template-columns:1fr 1fr;background:#211e30;border:1px solid #453d58;border-radius:14px;width:340px;max-height:calc(100dvh - 110px);overflow:auto;padding:10px;box-shadow:0 18px 60px #080611bd}
 .fly a{padding:10px;border-radius:7px}
 .fly a:hover{background:#353049}
 .pit .btn,.pit .ghost{padding:8px 18px}
@@ -64,8 +65,8 @@ main{max-width:1170px;padding-top:30px}
 .finish b{overflow-wrap:anywhere}
 .finish span{white-space:nowrap}
 .intro{margin-bottom:20px}
-@media(max-width:1050px){
-.pit{flex-wrap:wrap;gap:0 18px;padding:12px 4% 0}
+@media(max-width:1150px){
+.pit{flex-wrap:wrap;gap:0 18px;padding:12px var(--gutter) 0}
 .pit nav{order:4;width:100%;justify-content:center}
 .pit nav a{padding:12px 0}
 .lap{top:105px}
@@ -74,8 +75,8 @@ main{max-width:1170px;padding-top:30px}
 .banner p{max-width:44%}
 }
 @media(max-width:760px){
-main{padding:16px 12px 60px}
-.pit{gap:0 11px;padding:10px 12px 0}
+main{padding:16px var(--gutter) 60px}
+.pit{gap:0 11px;padding:10px var(--gutter) 0}
 .pit nav{justify-content:space-between;gap:6px}
 .pit nav a,.more{font-size:clamp(11px,3.35vw,14px)}
 .pit .btn,.pit .ghost{padding:7px 10px;font-size:14px}

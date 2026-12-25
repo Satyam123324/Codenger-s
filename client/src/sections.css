@@ -30,9 +30,9 @@
 .tracks span{display:flex;gap:4px;width:100%}
 .tracks i{height:3px;flex:1;background:var(--gr);border-radius:6px}
 .tracks i.medium{background:var(--am)}.tracks i.hard{background:var(--rd)}
-.zone-login{display:grid;grid-template-columns:1fr 1fr;max-width:940px;margin:5vh auto;gap:20px}
+.zone-login{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr);margin:clamp(0px,2vh,26px) auto;gap:20px}
 .zone-login .mast{flex-direction:column;align-items:start;margin:0}
-.zone-login .mast svg{width:80%;align-self:end}
+.zone-login .mast svg{width:62%;max-width:460px;align-self:end}
 .zone-login form{height:100%;max-width:none;justify-content:center;margin:0;padding:32px}
 .zone-login h2{font-size:30px;letter-spacing:-.04em}
 .zone .form :is(input,select),.zone textarea,.solve textarea,.sample{background:#110f1a;border-color:#3a324b;border-radius:11px}
@@ -81,3 +81,87 @@
 .intro .ghost{margin:8px 0 0}
 .solve .tabs button{padding:6px 9px;font-size:14px}
 }
+
+/* Give wide screens more usable columns and keep controls reachable on phones. */
+.zone-login form{padding:clamp(18px,3vw,56px)}
+.zone-login .mast{padding:clamp(24px,4vw,70px)}
+.zone-login .content,.zone .split>*,.question,.filters>*,.tabs>*,.brow>*{min-width:0}
+.question button,.brow,.finish,.sample,.results pre,pre.err{overflow-wrap:anywhere}
+.zone .mod{display:block}
+.question-set,.topic-set{display:grid;gap:16px;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,530px),1fr))}
+.question-set>.panel,.topic-set>.panel{margin:0}
+.question-set>.panel{height:100%}
+.question-set>.question:only-child{height:auto}
+.tracks{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:1151px){
+  .pit nav{gap:clamp(22px,2.2vw,48px)}
+  .pit{gap:clamp(18px,2vw,40px)}
+  .banner{min-height:clamp(340px,27vw,510px);padding:clamp(38px,4vw,88px)}
+  .banner h1{font-size:clamp(68px,5.7vw,110px)}
+  .banner p{max-width:42%;font-size:clamp(16px,1.15vw,22px)}
+  .track{width:min(56%,1000px)}
+  .mast svg{max-width:400px}
+  .zone .mods{grid-template-columns:repeat(auto-fit,minmax(295px,1fr))}
+  .events,.metrics,.boards,.workbench,.solve{gap:clamp(16px,1.6vw,34px)}
+  .workbench textarea:not(.short),.solve textarea:not(.short){min-height:clamp(390px,52vh,820px)}
+  .question-set{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .question-set>.question:only-child{grid-column:1/-1}
+}
+@media(min-width:1500px){
+  .tracks{grid-template-columns:repeat(9,minmax(0,1fr))}
+  .tracks button{padding:14px 12px}
+  .boards .task,.events a{padding:22px 26px}
+  .intro{padding:46px 4vw}
+  .intro p{max-width:68ch}
+}
+@media(max-width:1150px){
+  .lap,.zone-mock-test .panel.th{top:104px}
+  .zone-dashboard .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:800px){
+  .zone-login .mast{padding:22px}
+  .zone-login .mast svg{width:45%}
+  .brow{flex-wrap:wrap}
+  .zone .form.row>*{min-width:0}
+  .topic-set{gap:10px}
+}
+@media(max-width:760px){
+  .lap,.zone-mock-test .panel.th{top:90px}
+  .intro .ghost{margin:8px 8px 0 0}
+  .zone .list .th,.boards h2{gap:8px}
+  .question{padding:16px}
+  .task{gap:10px}
+  .task b{padding:6px 10px}
+  .task strong{font-size:13px}
+  .zone .form.row label{width:100%}
+  .tabs button{font-size:14px;padding:8px 11px}
+  .zone .stats .panel{padding:14px}
+  .zone .stats b{font-size:25px}
+}
+@media(max-width:560px){
+  .tracks,.zone-dashboard .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .zone-dashboard .stats .panel:last-child{grid-column:1/-1}
+  .zone .form.row input{flex-basis:100%}
+  .intro .btn,.intro .ghost{display:block;text-align:center;margin:8px 0 0;width:100%}
+  .zone .filters,.filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .filters select,.filters input{width:100%}
+  .zone-login .mast{padding:20px}
+  .zone .th h2{font-size:21px}
+  .zone .list .item{gap:6px}
+  .zone .form,.zone .panel,.solve .panel{padding:14px}
+}
+@media(max-width:360px){
+  .pit{column-gap:6px}
+  .pit .logo{font-size:16px}
+  .pit .logo svg{width:20px}
+  .pit nav{gap:3px}
+  .banner .btn,.banner .ghost{font-size:13px;padding:8px}
+  .banner .ghost{margin-left:6px}
+  .banner h1{font-size:34px}
+  .metrics b{font-size:15px}
+  .tracks b{font-size:16px}
+}
+
+.signin{font-weight:600;text-decoration:none}.signin:hover{color:var(--cy)}
+@media(max-width:520px){.pit .signup{display:none}.signin{font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:8px}}
+@media(min-width:1151px) and (max-width:1320px){.pit,.pit nav{gap:16px}.who{max-width:75px}}

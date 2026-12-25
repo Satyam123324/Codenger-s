@@ -24,7 +24,7 @@ export default function Solve() {
   const [note, setNote] = useState('');
   const [saved, setSaved] = useState('');
   useEffect(() => {
-    api('/problems/' + id).then(setP);
+    api('/problems/' + id).then(setP).catch(()=>setP({missing:true}));
     api('/problems').then(setAll);
     setCodes({}); setRes(null); setHints(0); setSide('problem'); setNote('');
     if (localStorage.getItem('token')) api('/notes/' + id).then((d) => setNote(d.text)).catch(() => {});
@@ -55,6 +55,7 @@ export default function Solve() {
     setCode(code.slice(0, s) + '    ' + code.slice(e.target.selectionEnd));
     requestAnimationFrame(() => e.target.setSelectionRange(s + 4, s + 4));
   };
+  if (p?.missing) return <p>This link is no longer available. <Link to="/practice">Browse the current practice catalog</Link></p>;
   if (!p) return <p className="muted">Loading…</p>;
   const similar = all.filter((x) => x.tag === p.tag && x._id !== id).slice(0, 3);
   return (

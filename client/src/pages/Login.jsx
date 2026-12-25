@@ -4,12 +4,12 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth';
 
-export default function Login() {
+export default function Login({register=false}) {
   const [preview,setPreview]=useState(false);
   useEffect(()=>{if(import.meta.env.PROD) api('/health').then(d=>setPreview(d.accounts===false)).catch(()=>{});},[]);
   const { login } = useAuth();
   const nav = useNavigate();
-  const [reg, setReg] = useState(false);
+  const [reg, setReg] = useState(register);
   const [f, setF] = useState({ name: '', email: '', password: '' });
   const [err, setErr] = useState('');
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });

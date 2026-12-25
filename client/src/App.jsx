@@ -53,7 +53,7 @@ export default function App() {
               <button className="ghost" onClick={logout}>Log out</button>
             </>
           ) : (
-            <Link className="btn" to="/login">Log in</Link>
+            <><Link className="signin" to="/login">Log in</Link><Link className="btn signup" to="/register">Sign up</Link></>
           )}
         </div>
       </header>
@@ -74,7 +74,8 @@ export default function App() {
           <Route path="/plan" element={<Plan />} />
           <Route path="/mock-test" element={<Quiz />} />
           <Route path="/community" element={<Community />} />
-          <Route path="/login" element={<Login />} />
+          <Route path="/login" element={<Login key="login" />} />
+          <Route path="/register" element={<Login key="register" register />} />
         </Routes></Section>
       </main>
       <footer>Built by Satyam for Codenger’s</footer>

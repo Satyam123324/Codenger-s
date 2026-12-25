@@ -18,12 +18,12 @@ const pages = {
 export default function Section({children}){
   const {pathname} = useLocation();
   const page = pathname.slice(1);
-  const info = pages[page];
+  const info = pages[page==='register'?'login':page];
   useEffect(()=>{window.scrollTo(0,0)},[pathname]);
   if(!info) return children;
   const [category,title,detail,to,label] = info;
-  const number = Object.keys(pages).indexOf(page)+1;
-  return <div className={'zone zone-'+page}>
+  const number = Object.keys(pages).indexOf(page==='register'?'login':page)+1;
+  return <div className={'zone zone-'+(page==='register'?'login':page)}>
     <section className="mast">
       <div><small>CH / {category}</small>
         <h1>{title}</h1><p>{detail}</p>

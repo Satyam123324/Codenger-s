@@ -39,7 +39,7 @@ export default function Bank() {
         <input className="search" placeholder="Search questions" value={q} onChange={(e) => setQ(e.target.value)} />
       </div>
       {err && <p className="err">{err}</p>}
-      {data.topics.map((t, ti) => {
+      <div className="topic-set">{data.topics.map((t, ti) => {
         const all = data.items.filter((i) => i.topic === ti);
         const rows = all.filter(keep);
         if (!rows.length) return null;
@@ -65,7 +65,7 @@ export default function Bank() {
             ))}
           </section>
         );
-      })}
+      })}</div>
     </>
   );
 }

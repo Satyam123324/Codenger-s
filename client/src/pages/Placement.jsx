@@ -47,7 +47,7 @@ export default function Placement() {
     <p aria-live="polite">{error?'Could not load questions. Reload to retry.':!bank.length?'Loading questions...':
       list.length ? list.filter(q=>answers[q.id]===q.answer).length+' correct out of '+list.length+' matching questions':'No matches. Try a different subject.'}
       {Object.keys(answers).length>0 && <> <button className="ghost small" onClick={()=>save({})}>Reset answers</button></>}</p>
-    {list.map((item,i)=><Question key={item.id} item={item} number={i+1} value={answers[item.id]}
-      choose={v=>save({...answers,[item.id]:v})} review={answers[item.id]!=null}/>)}
+    <div className="question-set">{list.map((item,i)=><Question key={item.id} item={item} number={i+1} value={answers[item.id]}
+      choose={v=>save({...answers,[item.id]:v})} review={answers[item.id]!=null}/>)}</div>
   </>;
 }
