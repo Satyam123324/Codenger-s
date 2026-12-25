@@ -146,7 +146,7 @@ r.get('/leaderboard', wrap(async (_, res) => res.json(await User.aggregate([
 ]))));
 
 // ---- mock test ----
-r.get('/quiz', wrap(async (_, res) => res.json(req.previewQuiz ? req.previewQuiz.map(({_id,q,options,topic})=>({_id,q,options,topic})) : await Question.find().select('q options topic'))));
+r.get('/quiz', wrap(async (req, res) => res.json(req.previewQuiz ? req.previewQuiz.map(({_id,q,options,topic})=>({_id,q,options,topic})) : await Question.find().select('q options topic'))));
 r.post('/quiz/submit', optionalAuth, wrap(async (req, res) => {
   const qs = req.previewQuiz || await Question.find();
   const a = req.body.answers || {};
@@ -160,7 +160,7 @@ r.post('/quiz/submit', optionalAuth, wrap(async (req, res) => {
 }));
 
 // ---- question bank (the 550 question list) ----
-r.get('/bank', wrap(async (_, res) => {
+r.get('/bank', wrap(async (req, res) => {
   const probs = req.previewPool || await Problem.find({ title: { $in: Object.keys(LINKS) } }).select('title');
   const byTitle = Object.fromEntries(probs.map((p) => [p.title, String(p._id)]));
   const byNumber = {};

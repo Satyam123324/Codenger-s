@@ -10,7 +10,7 @@ const app = express();
 const uri = process.env.MONGODB_URI || process.env.MONGO_URI;
 const preview = !uri;
 let ready;
-const Budget = mongoose.model('Budget',new mongoose.Schema({
+const Budget = mongoose.models.Budget || mongoose.model('Budget',new mongoose.Schema({
   _id:String, count:Number, expires:{type:Date,expires:0}
 }));
 async function open(){

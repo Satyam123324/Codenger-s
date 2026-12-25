@@ -29,6 +29,8 @@ test('hosted configuration supports accounts, sandbox submissions and saved prog
   const account={name:'Tester',email:'sample@example.org',password:'temporary-pass'};
   await request('/auth/register',account);
   token=(await request('/auth/login',account)).token;
+  assert.equal((await request('/bank')).items.length,550);
+  assert.equal((await request('/quiz')).length,8);
   const pool=await request('/problems');
   assert.equal(pool.length,159);
   const id=pool.find(p=>p.title==='Palette changes')._id;
@@ -38,4 +40,21 @@ test('hosted configuration supports accounts, sandbox submissions and saved prog
   assert.ok((await request('/me')).solved.includes(id));
   assert.equal((await request('/arena')).problems.length,3);
   assert.ok((await request('/cup')).day);
+});
+
+test('public practice works before account setup',async t=>{
+  process.env.NODE_ENV='production';
+  process.env.JWT_SECRET=randomBytes(48).toString('hex');
+  delete process.env.MONGODB_URI;
+  delete process.env.MONGO_URI;
+  const {default:app}=await import('./cloud.js?preview');
+  const server=app.listen(0,'127.0.0.1');
+  await once(server,'listening');
+  t.after(()=>server.close());
+  const get=async path=>(await fetch('http://127.0.0.1:'+server.address().port+'/api/'+path)).json();
+  assert.equal((await get('health')).accounts,false);
+  assert.equal((await get('problems')).length,159);
+  assert.equal((await get('bank')).items.length,550);
+  assert.equal((await get('quiz')).length,8);
+  assert.equal((await get('arena')).preview,true);
 });
