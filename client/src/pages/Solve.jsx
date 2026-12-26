@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { api } from '../api';
 import { useAuth } from '../auth';
-import { LANGS, STARTERS } from '../starters';
+import Languages, { preferredLanguage } from '../components/Languages';
+import { STARTERS } from '../starters';
 import { today } from '../util';
 
 const SITES = { LeetCode: 'leetcode.com', GFG: 'geeksforgeeks.org', CodeChef: 'codechef.com' };
@@ -15,7 +16,7 @@ export default function Solve() {
   const { user, refresh } = useAuth();
   const [p, setP] = useState(null);
   const [all, setAll] = useState([]);
-  const [lang, setLang] = useState(LANGS.find(([key])=>key===localStorage.getItem('lang'))?.[0] || LANGS[0][0]);
+  const [lang, setLang] = useState(preferredLanguage);
   const [codes, setCodes] = useState({});
   const [res, setRes] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -36,7 +37,7 @@ export default function Solve() {
     setCodes({ ...codes, [draft]: v });
     try { sessionStorage.setItem(draft, v); } catch { /* storage full */ }
   };
-  const pick = (l) => { setLang(l); localStorage.setItem('lang', l); setRes(null); };
+  const pick = (l) => { setLang(l); setRes(null); };
   const run = async () => {
     setBusy(true); setRes(null);
     try {
@@ -104,11 +105,8 @@ export default function Solve() {
         ) : <p><Link to="/login">Log in</Link> to keep notes for each problem.</p>)}
       </div>
       <div className="panel"><h3>Solution editor</h3>
-        {LANGS.length===1 && <p className="muted">JavaScript sandbox &middot; Use the provided stdin reader and console.log.</p>}
-          <div className="tabs">
-          {LANGS.map(([k, name]) => <button key={k} className={lang === k ? 'on' : ''} onClick={() => pick(k)}>{name}</button>)}
-        </div>
-        <textarea spellCheck="false" value={code} onChange={(e) => setCode(e.target.value)} onKeyDown={tab} />
+        <Languages value={lang} busy={busy} onChange={pick} />
+        <textarea aria-label="Source code" readOnly={busy} spellCheck="false" value={code} onChange={(e) => setCode(e.target.value)} onKeyDown={tab} />
         <button className="btn" onClick={run} disabled={busy}>{busy ? 'Running…' : 'Run and submit'}</button>
         {res?.error && <pre className="err">{res.error}</pre>}
         {res?.tests && (

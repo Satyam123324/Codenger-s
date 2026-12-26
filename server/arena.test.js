@@ -85,7 +85,7 @@ test('daily sprint through HTTP',async t=>{
 
 test('production requires a judge and handles remote results', async t => {
   const old = process.env;
-  process.env = { ...old, NODE_ENV: 'production', JUDGE_URL: '' };
+  process.env = { ...old, NODE_ENV: 'production', JUDGE_URL: '', COMPILER_SNAPSHOT: '' };
   t.after(() => { process.env = old; });
   assert.match((await runCode('python','pass',[''])).error, /isolated judge/);
   const local = await runCode('javascript',"const data=require('fs').readFileSync(0,'utf8'); console.log(Number(data)*2)",['2','3']);

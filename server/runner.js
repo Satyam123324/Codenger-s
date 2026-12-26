@@ -1,4 +1,4 @@
-// Compiles and runs submitted code on THIS computer using the compilers you have installed.
+// Production uses isolated judges. Only trusted development code may run locally.
 import { spawn } from 'node:child_process';
 import { mkdtemp, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -29,11 +29,15 @@ function exec(cmd, args, { cwd, input = '', timeout }) {
 }
 
 export async function runCode(lang, code, inputs) {
-  if (!Object.hasOwn(LANGS, lang)) return { error: 'Unsupported language' };
+  if (typeof lang !== 'string' || !Object.hasOwn(LANGS, lang)) return { error: 'Unsupported language' };
   if (process.env.JUDGE_URL) return remoteJudge(lang, code, inputs);
   if (process.env.NODE_ENV === 'production' && lang === 'javascript') {
     const {judgeJS} = await import('./sandbox.js');
     return judgeJS(code,inputs);
+  }
+  if (process.env.NODE_ENV === 'production' && process.env.COMPILER_SNAPSHOT) {
+    const {judgeCompiled} = await import('./compiler.js');
+    return judgeCompiled(lang, code, inputs);
   }
   if (process.env.NODE_ENV === 'production') return { error: 'Configure an isolated judge to enable submissions.' };
   const L = LANGS[lang];

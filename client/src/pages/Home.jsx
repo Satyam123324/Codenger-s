@@ -10,7 +10,7 @@ const MODS = [
   ['Video lessons', 'Watch the Codenger’s lessons with notes beside each one.', '/learn'],
   ['Problem sheet', 'Topic-wise problems with hints, notes and revision stars.', '/practice'],
   ['Question bank', 'All 550 questions from arrays to advanced graphs and DP, with progress ticks.', '/bank'],
-  ['Online compiler', 'Test your program with custom input.', '/compiler'],
+  ['Online compiler', 'Run Python, Java, C, C++ or JavaScript with custom input.', '/compiler'],
   ['Study plan', 'Tell us your goal and hours. Get a week-by-week plan.', '/plan'],
   ['Mock test', 'Timed core CS quiz on OS, DBMS, networks and OOP.', '/mock-test'],
   ['Community', 'Share interview experiences, ask doubts, climb the board.', '/community'],

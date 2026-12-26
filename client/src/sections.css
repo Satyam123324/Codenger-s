@@ -165,3 +165,5 @@
 .signin{font-weight:600;text-decoration:none}.signin:hover{color:var(--cy)}
 @media(max-width:520px){.pit .signup{display:none}.signin{font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:8px}}
 @media(min-width:1151px) and (max-width:1320px){.pit,.pit nav{gap:16px}.who{max-width:75px}}
+
+.language-tabs{gap:7px;margin-bottom:8px}.language-tabs button{flex:1 0 auto;text-transform:none;padding:8px 12px}.language-note{font-size:14px;margin:8px 0 14px}.language-tabs button:disabled{cursor:wait}

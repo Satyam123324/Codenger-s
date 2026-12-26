@@ -35,8 +35,19 @@ scores and elapsed time only, and expire at midnight UTC. /api/health reports th
 
 The Vercel build enables JavaScript via QuickJS WebAssembly with a 32 MiB heap per test.
 The provided stdin shim and console.log work without access to the host filesystem.
-For all five languages configure a compatible isolated JUDGE_URL and remove VITE_JS_ONLY=true
-from vercel.json after verifying the service. Never expose the local development runner.
+Python, Java, C and C++ use a fresh Vercel Sandbox per submission or custom run.
+Set COMPILER_SNAPSHOT on the production project and redeploy. The VM has outbound
+networking disabled. The trusted driver runs compilers and user programs as UID
+65534 with a three-second execution limit per test. No expected answers enter the VM.
+The Sandbox SDK uses the deployment's Vercel identity. Sandbox creation and compute
+quotas apply. JavaScript runs independently if that quota is exhausted.
+
+To refresh the compiler image, create a clean python3.13 sandbox in the linked
+project. Run sudo dnf install -y gcc gcc-c++ java-21-amazon-corretto-devel inside
+it, verify the toolchains and snapshot it with no expiry. Update COMPILER_SNAPSHOT
+and redeploy. Check with node tools/check-languages.mjs https://codenger-hub.vercel.app
+and set CHECK_STDIN=1 to also exercise custom input. Use only clean build sandboxes
+for snapshots. Never expose the local development runner.
 On Vercel set request and spending limits before inviting a large group.
 
 ## Daily Sprint
@@ -98,9 +109,9 @@ MONGO_URI, CLIENT_URL and a unique random JWT_SECRET of at least 32 characters.
 Express serves client/dist. Production registration creates ordinary users only.
 Assign admin roles manually to verified accounts in MongoDB.
 
-Set JUDGE_URL to an isolated Judge0 service supporting synchronous submissions
+As an alternative to Vercel Sandbox, set JUDGE_URL to an isolated Judge0 service supporting synchronous submissions
 and base64 encoding. Set JUDGE_TOKEN if required. Verify the five language IDs in
-server/runner.js against your instance. Without a remote judge, only sandboxed JavaScript runs in production.
+server/runner.js against your instance. With neither JUDGE_URL nor COMPILER_SNAPSHOT, only sandboxed JavaScript runs in production.
 Before public launch, test the judge, configure HTTPS and request limits at your proxy,
 and verify database backups. These rounds reuse practice tasks and are intended for informal competition.
 

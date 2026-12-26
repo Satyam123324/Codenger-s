@@ -1,11 +1,11 @@
 {
   "framework": null,
   "installCommand": "npm ci --prefix client && npm ci --prefix server --ignore-scripts",
-  "buildCommand": "VITE_JS_ONLY=true npm run build --prefix client",
+  "buildCommand": "if [ -z \"$COMPILER_SNAPSHOT$JUDGE_URL\" ]; then export VITE_JS_ONLY=true; fi; npm run build --prefix client",
   "outputDirectory": "client/dist",
   "functions": {
     "api/index.mjs": {
-      "includeFiles": "server/{*.json,node_modules/@jitl/**/*.wasm}",
+      "includeFiles": "server/{compiler.py,*.json,node_modules/@jitl/**/*.wasm}",
       "maxDuration": 60
     }
   },

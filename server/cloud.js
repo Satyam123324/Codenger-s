@@ -42,7 +42,7 @@ app.use('/api',async(req,res,next)=>{
       }
       if(count>15) return res.status(429).json({error:'Too many attempts. Retry in one minute.'});
     }
-    if(req.path==='/health')return res.json({accounts:!preview,judge:process.env.JUDGE_URL?'remote':'javascript'});
+    if(req.path==='/health')return res.json({accounts:!preview,judge:process.env.JUDGE_URL?'remote':process.env.COMPILER_SNAPSHOT?'sandbox':'javascript'});
     if(!preview || req.path.startsWith('/duel/')) return next();
     if(req.path==='/bank' || req.path==='/quiz' || req.path==='/quiz/submit'){
       req.previewQuiz=quizBank().map((q,i)=>({...q,_id:'question-'+i}));
